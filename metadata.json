@@ -1,0 +1,6 @@
+{
+  "name": "Bangladesh Gold Market & Sell-Back Calculator",
+  "description": "Single-file static Bangladesh Gold Market & Sell-Back Calculator for Vori, Ana, and Roti conversions with BAJUS and local market payout formulas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

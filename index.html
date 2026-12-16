@@ -1,0 +1,2468 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bangladesh Gold Market &amp; Sell-Back Calculator</title>
+    <meta
+      name="description"
+      content="Calculate Bangladesh gold weight (Vori, Ana, Roti to Grams), 22K/21K/18K market value using official BAJUS rates, and estimated cash sell-back or exchange payouts in BDT."
+    />
+    <meta property="og:title" content="Bangladesh Gold Market &amp; Sell-Back Calculator" />
+    <meta
+      property="og:description"
+      content="Separate 22K, 21K, and 18K gold weight and BAJUS rate calculator for Bangladesh market value and sell-back payouts."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23181612'/%3E%3Cpath d='M16 42L23 22H41L48 42H16Z' fill='%23C9972C'/%3E%3Cpath d='M23 22L27 32H37L41 22H23Z' fill='%23E7C46A'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-canvas: #fbf9f5;
+        --bg-surface: #ffffff;
+        --bg-subtle: #f3efe6;
+        --bg-payout: #fdf8ec;
+        --border-hairline: #e4dccb;
+        --border-strong: #cfc3aa;
+        --text-primary: #181612;
+        --text-secondary: #534d42;
+        --text-muted: #766e60;
+        --accent-gold: #9a6b12;
+        --accent-gold-hover: #7d560d;
+        --btn-dark: #181612;
+        --btn-dark-hover: #2d2922;
+        --success-ink: #166534;
+        --warning-ink: #92400e;
+        --warning-bg: #fef7e6;
+        --error-ink: #991b1b;
+        --error-bg: #fef2f2;
+        --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+        --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        --radius-lg: 12px;
+        --radius-md: 8px;
+        --radius-sm: 6px;
+        --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        font-size: 15px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input {
+        font-family: inherit;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+
+      /* Top Bar (3-Zone Contract) */
+      .topbar {
+        border-bottom: 1px solid var(--border-hairline);
+        background-color: var(--bg-canvas);
+      }
+
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        min-height: 68px;
+      }
+
+      .brand-wordmark {
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: var(--text-primary);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .topnav {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+
+      .topnav a {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 4px 0;
+        border-bottom: 1px solid transparent;
+        transition: color 150ms var(--ease-settle), border-color 150ms var(--ease-settle);
+      }
+
+      .topnav a:hover {
+        color: var(--text-primary);
+        border-bottom-color: var(--accent-gold);
+      }
+
+      .topbar-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 8px 18px;
+        background-color: var(--btn-dark);
+        color: #ffffff;
+        border: 1px solid var(--btn-dark);
+        border-radius: var(--radius-md);
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 150ms var(--ease-settle), transform 150ms var(--ease-settle);
+      }
+
+      .topbar-cta:hover {
+        background-color: var(--btn-dark-hover);
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent-gold);
+        outline-offset: 2px;
+      }
+
+      /* Hero */
+      .hero {
+        padding: 36px 0 28px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .hero-kicker {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--text-muted);
+        margin-bottom: 10px;
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+        font-weight: 600;
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+        color: var(--text-primary);
+        max-width: 24ch;
+        text-wrap: balance;
+      }
+
+      .hero-subtitle {
+        margin: 12px 0 0;
+        max-width: 68ch;
+        color: var(--text-secondary);
+        font-size: 0.975rem;
+      }
+
+      /* Workspace Grid */
+      .workspace {
+        padding: 32px 0 48px;
+        display: grid;
+        grid-template-columns: minmax(340px, 450px) minmax(0, 1fr);
+        gap: 28px;
+        align-items: start;
+      }
+
+      .panel {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-lg);
+        padding: 24px;
+      }
+
+      .panel-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 16px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .panel-title {
+        margin: 0;
+        font-size: 1.0625rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: var(--text-primary);
+      }
+
+      .panel-meta {
+        font-size: 0.8125rem;
+        color: var(--text-muted);
+        white-space: nowrap;
+      }
+
+      .field-group {
+        margin-bottom: 22px;
+      }
+
+      .field-label-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+
+      .field-label {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .field-hint {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+      }
+
+      /* Karat Selector Buttons */
+      .karat-selector-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .karat-select-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        padding: 10px 12px;
+        min-height: 44px;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-md);
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+        cursor: pointer;
+        text-align: left;
+        transition: border-color 150ms var(--ease-settle), background-color 150ms var(--ease-settle);
+      }
+
+      .karat-select-btn:hover {
+        border-color: var(--text-muted);
+      }
+
+      .karat-select-btn.is-active {
+        border-color: var(--accent-gold);
+        background-color: var(--bg-payout);
+      }
+
+      .karat-btn-top {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+
+      .karat-btn-check {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--accent-gold-hover);
+      }
+
+      .karat-btn-sub {
+        font-size: 0.73rem;
+        color: var(--text-muted);
+      }
+
+      /* Separate Karat Input Blocks */
+      .karat-blocks {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .karat-block {
+        padding: 16px;
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-md);
+        background-color: var(--bg-canvas);
+      }
+
+      .karat-block-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        padding-bottom: 10px;
+        margin-bottom: 12px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .karat-block-title {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .karat-block-purity {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+      }
+
+      .weight-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .input-box {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .input-sub-label {
+        font-size: 0.77rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .input-sub-range {
+        font-weight: 400;
+        color: var(--text-muted);
+        font-size: 0.71rem;
+      }
+
+      .control-input {
+        width: 100%;
+        min-height: 44px;
+        padding: 9px 11px;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-md);
+        color: var(--text-primary);
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 0.94rem;
+        font-weight: 500;
+        transition: border-color 150ms var(--ease-settle);
+      }
+
+      .control-input::placeholder {
+        font-family: var(--font-sans);
+        font-size: 0.83rem;
+        color: var(--text-muted);
+      }
+
+      .control-input:hover {
+        border-color: var(--text-muted);
+      }
+
+      .control-input:focus {
+        outline: none;
+        border-color: var(--accent-gold);
+        box-shadow: 0 0 0 3px rgba(154, 107, 18, 0.14);
+      }
+
+      .currency-input-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+
+      .currency-prefix {
+        position: absolute;
+        left: 12px;
+        font-family: var(--font-mono);
+        font-weight: 600;
+        color: var(--text-muted);
+        pointer-events: none;
+      }
+
+      .currency-input-wrap .control-input {
+        padding-left: 28px;
+      }
+
+      .vori-preview {
+        margin-top: 6px;
+        font-size: 0.78rem;
+        color: var(--text-secondary);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .vori-preview-val {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+        color: var(--accent-gold-hover);
+      }
+
+      .sub-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px dashed var(--border-strong);
+      }
+
+      .formula-steps-note {
+        grid-column: 1 / -1;
+        padding: 10px 12px;
+        background-color: var(--bg-subtle);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-sm);
+        font-size: 0.78rem;
+        line-height: 1.5;
+        color: var(--text-secondary);
+      }
+
+      .formula-steps-note strong {
+        color: var(--text-primary);
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      /* Deduction Modes */
+      .mode-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .mode-option {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 11px 12px;
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-md);
+        background-color: var(--bg-canvas);
+        cursor: pointer;
+        transition: border-color 150ms var(--ease-settle), background-color 150ms var(--ease-settle);
+      }
+
+      .mode-option:hover {
+        border-color: var(--border-strong);
+      }
+
+      .mode-option.is-active {
+        border-color: var(--accent-gold);
+        background-color: var(--bg-payout);
+      }
+
+      .mode-option input[type='radio'] {
+        margin-top: 3px;
+        accent-color: var(--accent-gold);
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+        cursor: pointer;
+      }
+
+      .mode-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .mode-name {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        line-height: 1.35;
+      }
+
+      .mode-detail {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+      }
+
+      /* Messages */
+      .form-feedback {
+        margin-top: 14px;
+        padding: 10px 12px;
+        border-radius: var(--radius-md);
+        font-size: 0.825rem;
+        font-weight: 500;
+      }
+
+      .form-feedback.is-error {
+        background-color: var(--error-bg);
+        color: var(--error-ink);
+        border: 1px solid #fecaca;
+      }
+
+      .form-feedback.is-warning {
+        background-color: var(--warning-bg);
+        color: var(--warning-ink);
+        border: 1px solid #fde68a;
+      }
+
+      /* Actions */
+      .actions-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 22px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border-hairline);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 18px;
+        border-radius: var(--radius-md);
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 150ms var(--ease-settle), border-color 150ms var(--ease-settle),
+          color 150ms var(--ease-settle), transform 150ms var(--ease-settle);
+      }
+
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      .btn-secondary {
+        background-color: var(--bg-surface);
+        color: var(--text-primary);
+        border: 1px solid var(--border-strong);
+      }
+
+      .btn-secondary:hover {
+        background-color: var(--bg-subtle);
+      }
+
+      .btn-primary {
+        flex: 1;
+        background-color: var(--btn-dark);
+        color: #ffffff;
+        border: 1px solid var(--btn-dark);
+      }
+
+      .btn-primary:hover {
+        background-color: var(--btn-dark-hover);
+      }
+
+      .btn-gold {
+        flex: 1;
+        background-color: var(--accent-gold);
+        color: #ffffff;
+        border: 1px solid var(--accent-gold);
+      }
+
+      .btn-gold:hover {
+        background-color: var(--accent-gold-hover);
+      }
+
+      .btn-copy.is-copied {
+        background-color: var(--success-ink);
+        border-color: var(--success-ink);
+        color: #ffffff;
+      }
+
+      /* Right Column: Empty State & Calculated Results */
+      .results-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .empty-results-panel {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-lg);
+        padding: 40px 28px;
+      }
+
+      .empty-results-title {
+        margin: 0 0 8px;
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .empty-results-desc {
+        margin: 0 0 20px;
+        max-width: 56ch;
+        color: var(--text-secondary);
+        font-size: 0.94rem;
+      }
+
+      .empty-steps {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        border-top: 1px solid var(--border-hairline);
+        padding-top: 18px;
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+      }
+
+      .empty-steps li strong {
+        color: var(--text-primary);
+      }
+
+      .summary-bar {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-lg);
+        padding: 20px 24px;
+      }
+
+      .summary-metric {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+      }
+
+      .summary-metric + .summary-metric {
+        border-left: 1px solid var(--border-hairline);
+        padding-left: 16px;
+      }
+
+      .metric-label {
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: var(--text-muted);
+      }
+
+      .metric-value {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        line-height: 1.25;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .metric-sub {
+        font-size: 0.76rem;
+        color: var(--text-secondary);
+      }
+
+      /* Ledger Table */
+      .ledger-panel {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+      }
+
+      .ledger-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 20px 24px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .ledger-title {
+        margin: 0;
+        font-size: 1.0625rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .ledger-subtitle {
+        font-size: 0.8125rem;
+        color: var(--text-muted);
+      }
+
+      .ledger-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+      }
+
+      table.gold-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+      }
+
+      .gold-table thead th {
+        padding: 13px 18px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        background-color: var(--bg-subtle);
+        border-bottom: 1px solid var(--border-hairline);
+        white-space: nowrap;
+      }
+
+      .gold-table thead th.num-col,
+      .gold-table tbody td.num-col,
+      .gold-table tfoot td.num-col {
+        text-align: right;
+      }
+
+      .gold-table tbody tr {
+        border-bottom: 1px solid var(--border-hairline);
+        transition: background-color 140ms var(--ease-settle);
+      }
+
+      .gold-table tbody tr:last-child {
+        border-bottom: none;
+      }
+
+      .gold-table tbody tr:hover {
+        background-color: #faf7f0;
+      }
+
+      .gold-table tbody td,
+      .gold-table tfoot td {
+        padding: 18px;
+        vertical-align: middle;
+      }
+
+      .gold-table tfoot tr {
+        border-top: 2px solid var(--border-strong);
+        background-color: var(--bg-subtle);
+      }
+
+      .karat-name {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        display: block;
+      }
+
+      .karat-purity {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        display: block;
+        margin-top: 2px;
+      }
+
+      .mono-figure {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 0.96rem;
+        font-weight: 500;
+        color: var(--text-primary);
+        white-space: nowrap;
+      }
+
+      .sub-figure {
+        display: block;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        margin-top: 3px;
+        white-space: nowrap;
+      }
+
+      .gold-table thead th.payout-col {
+        background-color: #f2e8d0;
+        color: var(--text-primary);
+      }
+
+      .gold-table tbody td.payout-col,
+      .gold-table tfoot td.payout-col {
+        background-color: var(--bg-payout);
+      }
+
+      .gold-table tbody tr:hover td.payout-col {
+        background-color: #faf1da;
+      }
+
+      .payout-amount {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--accent-gold-hover);
+        white-space: nowrap;
+      }
+
+      .ledger-note {
+        padding: 14px 24px;
+        background-color: var(--bg-subtle);
+        border-top: 1px solid var(--border-hairline);
+        font-size: 0.8125rem;
+        color: var(--text-secondary);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      /* Mobile Cards */
+      .mobile-cards {
+        display: none;
+        padding: 16px;
+        gap: 12px;
+        flex-direction: column;
+      }
+
+      .karat-card {
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-md);
+        background-color: var(--bg-canvas);
+        padding: 16px;
+      }
+
+      .karat-card-top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 12px;
+        margin-bottom: 12px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .karat-card-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .karat-card-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .karat-card-label {
+        font-size: 0.8125rem;
+        color: var(--text-secondary);
+      }
+
+      .karat-card-payout {
+        margin-top: 4px;
+        padding: 10px 12px;
+        border-radius: var(--radius-sm);
+        background-color: var(--bg-payout);
+        border: 1px solid #eadbb6;
+      }
+
+      /* Reference Section */
+      .reference-section {
+        padding: 40px 0 56px;
+        border-top: 1px solid var(--border-hairline);
+      }
+
+      .section-heading {
+        margin: 0 0 8px;
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: var(--text-primary);
+      }
+
+      .section-lead {
+        margin: 0 0 24px;
+        color: var(--text-secondary);
+        max-width: 68ch;
+      }
+
+      .ref-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .ref-card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-lg);
+        padding: 22px;
+      }
+
+      .ref-card h3 {
+        margin: 0 0 10px;
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .ref-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+      }
+
+      .ref-list li {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--bg-subtle);
+      }
+
+      .ref-list li:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+
+      .ref-code {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 0.8125rem;
+        color: var(--text-primary);
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      /* Footer */
+      .site-footer {
+        border-top: 1px solid var(--border-hairline);
+        background-color: var(--bg-subtle);
+        padding: 24px 0;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+      }
+
+      .credit-link {
+        font-weight: 600;
+        color: var(--text-primary);
+        border-bottom: 1px solid var(--accent-gold);
+        padding-bottom: 1px;
+        transition: color 150ms var(--ease-settle);
+      }
+
+      .credit-link:hover {
+        color: var(--accent-gold-hover);
+      }
+
+      @media (max-width: 980px) {
+        .workspace {
+          grid-template-columns: 1fr;
+        }
+
+        .summary-bar {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .summary-metric:nth-child(3) {
+          border-left: none;
+          padding-left: 0;
+        }
+
+        .ref-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .container {
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+
+        .topnav {
+          display: none;
+        }
+
+        .topbar-inner {
+          min-height: 60px;
+          gap: 16px;
+        }
+
+        .hero {
+          padding: 24px 0 20px;
+        }
+
+        .panel {
+          padding: 18px;
+        }
+
+        .table-wrap {
+          display: none;
+        }
+
+        .mobile-cards {
+          display: flex;
+        }
+
+        .summary-bar {
+          padding: 16px;
+          gap: 14px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .karat-selector-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .summary-bar {
+          grid-template-columns: 1fr;
+        }
+
+        .summary-metric + .summary-metric {
+          border-left: none;
+          padding-left: 0;
+          border-top: 1px solid var(--border-hairline);
+          padding-top: 12px;
+        }
+
+        .actions-row {
+          flex-direction: column;
+          align-items: stretch;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="#calculator" class="brand-wordmark">Bangladesh Gold Calculator</a>
+        <nav class="topnav" aria-label="Primary navigation">
+          <a href="#calculator">Calculator</a>
+          <a href="#results-area">Valuation</a>
+          <a href="#formulas">Formulas</a>
+          <a href="#credit">About</a>
+        </nav>
+        <a
+          class="topbar-cta"
+          href="https://www.bajus.org/gold-price"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          BAJUS Rates &nearr;
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <div class="hero-kicker">
+            <span>BAJUS Karat Standards: 22K, 21K, 18K</span>
+            <span aria-hidden="true">&middot;</span>
+            <span>1 Vori = 16 Ana</span>
+            <span aria-hidden="true">&middot;</span>
+            <span>1 Ana = 6 Roti</span>
+            <span aria-hidden="true">&middot;</span>
+            <span>1 Vori = 11.664 g</span>
+          </div>
+          <h1>Bangladesh Gold Market &amp; Sell-Back Calculator</h1>
+          <p class="hero-subtitle">
+            Select your gold karat (22K, 21K, or 18K), enter the weight and official BAJUS rate per
+            Vori, choose your sell-back rule, and click Calculate to view your payout.
+          </p>
+        </div>
+      </section>
+
+      <section id="calculator" class="container workspace" aria-label="Gold valuation calculator">
+        <!-- Left Panel: Inputs -->
+        <form id="calc-form" class="panel" novalidate>
+          <div class="panel-header">
+            <h2 class="panel-title">Karat Selection &amp; Inputs</h2>
+            <span class="panel-meta">BDT (&#2547;)</span>
+          </div>
+
+          <!-- Select Karats -->
+          <div class="field-group">
+            <div class="field-label-row">
+              <span class="field-label">Select Karat(s) to Calculate</span>
+              <span class="field-hint">Choose one or multiple</span>
+            </div>
+            <div class="karat-selector-grid" role="group" aria-label="Select gold karats">
+              <button
+                type="button"
+                class="karat-select-btn is-active"
+                data-karat-toggle="22k"
+                aria-pressed="true"
+              >
+                <span class="karat-btn-top">
+                  <span>22K</span>
+                  <span class="karat-btn-check" data-check-for="22k">Selected</span>
+                </span>
+                <span class="karat-btn-sub">91.6% Hallmarked</span>
+              </button>
+
+              <button
+                type="button"
+                class="karat-select-btn"
+                data-karat-toggle="21k"
+                aria-pressed="false"
+              >
+                <span class="karat-btn-top">
+                  <span>21K</span>
+                  <span class="karat-btn-check" data-check-for="21k">Add</span>
+                </span>
+                <span class="karat-btn-sub">87.5% Traditional</span>
+              </button>
+
+              <button
+                type="button"
+                class="karat-select-btn"
+                data-karat-toggle="18k"
+                aria-pressed="false"
+              >
+                <span class="karat-btn-top">
+                  <span>18K</span>
+                  <span class="karat-btn-check" data-check-for="18k">Add</span>
+                </span>
+                <span class="karat-btn-sub">75.0% Jewellery</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Separate Karat Input Blocks -->
+          <div class="field-group">
+            <div class="field-label-row">
+              <span class="field-label">Weight &amp; BAJUS Per-Gram Rate</span>
+              <a
+                class="field-hint credit-link"
+                href="https://www.bajus.org/gold-price"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Check BAJUS Rate &nearr;
+              </a>
+            </div>
+
+            <div class="karat-blocks">
+              <!-- 22K Block -->
+              <div class="karat-block" data-karat-block="22k">
+                <div class="karat-block-head">
+                  <span class="karat-block-title">22K Gold</span>
+                  <span class="karat-block-purity">91.6% Hallmarked</span>
+                </div>
+                <div class="weight-grid">
+                  <div class="input-box">
+                    <label class="input-sub-label" for="vori-22k">
+                      <span>Vori</span>
+                      <span class="input-sub-range">min 0</span>
+                    </label>
+                    <input
+                      id="vori-22k"
+                      class="control-input"
+                      type="number"
+                      min="0"
+                      step="any"
+                      value="1"
+                      inputmode="decimal"
+                    />
+                  </div>
+                  <div class="input-box">
+                    <label class="input-sub-label" for="ana-22k">
+                      <span>Ana</span>
+                      <span class="input-sub-range">0–15.99</span>
+                    </label>
+                    <input
+                      id="ana-22k"
+                      class="control-input"
+                      type="number"
+                      min="0"
+                      max="15.99"
+                      step="0.01"
+                      value="0"
+                      inputmode="decimal"
+                    />
+                  </div>
+                  <div class="input-box">
+                    <label class="input-sub-label" for="roti-22k">
+                      <span>Roti</span>
+                      <span class="input-sub-range">0–5.99</span>
+                    </label>
+                    <input
+                      id="roti-22k"
+                      class="control-input"
+                      type="number"
+                      min="0"
+                      max="5.99"
+                      step="0.01"
+                      value="0"
+                      inputmode="decimal"
+                    />
+                  </div>
+                </div>
+                <div class="input-box">
+                  <label class="input-sub-label" for="rate-gram-22k">
+                    <span>22K BAJUS Rate per Gram (BDT)</span>
+                    <span class="input-sub-range">&times; 11.664 g / Vori</span>
+                  </label>
+                  <div class="currency-input-wrap">
+                    <span class="currency-prefix" aria-hidden="true">&#2547;</span>
+                    <input
+                      id="rate-gram-22k"
+                      class="control-input"
+                      type="number"
+                      min="0"
+                      step="any"
+                      value=""
+                      placeholder="Enter official BAJUS 22K rate per gram"
+                      inputmode="decimal"
+                    />
+                  </div>
+                  <div class="vori-preview">
+                    <span>Auto Rate per Vori (11.664 g)</span>
+                    <span id="preview-vori-22k" class="vori-preview-val">&mdash;</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 21K Block -->
+              <div class="karat-block hidden" data-karat-block="21k">
+                <div class="karat-block-head">
+                  <span class="karat-block-title">21K Gold</span>
+                  <span class="karat-block-purity">87.5% Traditional</span>
+                </div>
+                <div class="weight-grid">
+                  <div class="input-box">
+                    <label class="input-sub-label" for="vori-21k">
+                      <span>Vori</span>
+                      <span class="input-sub-range">min 0</span>
+                    </label>
+                    <input
+                      id="vori-21k"
+                      class="control-input"
+                      type="number"
+                      min="0"
+                      step="any"
+                      value="1"
+                      inputmode="decimal"
+                    />
+                  </div>
+                  <div class="input-box">
+                    <label class="input-sub-label" for="ana-21k">
+                      <span>Ana</span>
+                      <span class="input-sub-range">0–15.99</span>
+                    </label>
+                    <input
+                      id="ana-21k"
+                      class="control-input"
+                      type="number"
+                      min="0"
+                      max="15.99"
+                      step="0.01"
+                      value="0"
+                      inputmode="decimal"
+                    />
+                  </div>
+                  <div class="input-box">
+                    <label class="input-sub-label" for="roti-21k">
+                      <span>Roti</span>
+                      <span class="input-sub-range">0–5.99</span>
+                    </label>
+                    <input
+                      id="roti-21k"
+                      class="control-input"
+                      type="number"
+                      min="0"
+                      max="5.99"
+                      step="0.01"
+                      value="0"
+                      inputmode="decimal"
+                    />
+                  </div>
+                </div>
+                <div class="input-box">
+                  <label class="input-sub-label" for="rate-gram-21k">
+                    <span>21K BAJUS Rate per Gram (BDT)</span>
+                    <span class="input-sub-range">&times; 11.664 g / Vori</span>
+                  </label>
+                  <div class="currency-input-wrap">
+                    <span class="currency-prefix" aria-hidden="true">&#2547;</span>
+                    <input
+                      id="rate-gram-21k"
+                      class="control-input"
+                      type="number"
+                      min="0"
+                      step="any"
+                      value=""
+                      placeholder="Enter official BAJUS 21K rate per gram"
+                      inputmode="decimal"
+                    />
+                  </div>
+                  <div class="vori-preview">
+                    <span>Auto Rate per Vori (11.664 g)</span>
+                    <span id="preview-vori-21k" class="vori-preview-val">&mdash;</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 18K Block -->
+              <div class="karat-block hidden" data-karat-block="18k">
+                <div class="karat-block-head">
+                  <span class="karat-block-title">18K Gold</span>
+                  <span class="karat-block-purity">75.0% Jewellery</span>
+                </div>
+                <div class="weight-grid">
+                  <div class="input-box">
+                    <label class="input-sub-label" for="vori-18k">
+                      <span>Vori</span>
+                      <span class="input-sub-range">min 0</span>
+                    </label>
+                    <input
+                      id="vori-18k"
+                      class="control-input"
+                      type="number"
+                      min="0"
+                      step="any"
+                      value="1"
+                      inputmode="decimal"
+                    />
+                  </div>
+                  <div class="input-box">
+                    <label class="input-sub-label" for="ana-18k">
+                      <span>Ana</span>
+                      <span class="input-sub-range">0–15.99</span>
+                    </label>
+                    <input
+                      id="ana-18k"
+                      class="control-input"
+                      type="number"
+                      min="0"
+                      max="15.99"
+                      step="0.01"
+                      value="0"
+                      inputmode="decimal"
+                    />
+                  </div>
+                  <div class="input-box">
+                    <label class="input-sub-label" for="roti-18k">
+                      <span>Roti</span>
+                      <span class="input-sub-range">0–5.99</span>
+                    </label>
+                    <input
+                      id="roti-18k"
+                      class="control-input"
+                      type="number"
+                      min="0"
+                      max="5.99"
+                      step="0.01"
+                      value="0"
+                      inputmode="decimal"
+                    />
+                  </div>
+                </div>
+                <div class="input-box">
+                  <label class="input-sub-label" for="rate-gram-18k">
+                    <span>18K BAJUS Rate per Gram (BDT)</span>
+                    <span class="input-sub-range">&times; 11.664 g / Vori</span>
+                  </label>
+                  <div class="currency-input-wrap">
+                    <span class="currency-prefix" aria-hidden="true">&#2547;</span>
+                    <input
+                      id="rate-gram-18k"
+                      class="control-input"
+                      type="number"
+                      min="0"
+                      step="any"
+                      value=""
+                      placeholder="Enter official BAJUS 18K rate per gram"
+                      inputmode="decimal"
+                    />
+                  </div>
+                  <div class="vori-preview">
+                    <span>Auto Rate per Vori (11.664 g)</span>
+                    <span id="preview-vori-18k" class="vori-preview-val">&mdash;</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sell-Back Deduction Mode -->
+          <div class="field-group">
+            <div class="field-label-row">
+              <span class="field-label">Sell-Back Deduction Mode</span>
+              <span class="field-hint">Select payout rule</span>
+            </div>
+
+            <div class="mode-list" role="radiogroup" aria-label="Sell-Back Deduction Mode">
+              <label class="mode-option is-active" data-mode="local">
+                <input type="radio" name="deduction-mode" value="local" checked />
+                <span class="mode-copy">
+                  <span class="mode-name">Local Market Formula</span>
+                  <span class="mode-detail">74.81% Payout &middot; -25.19% Cut</span>
+                </span>
+              </label>
+
+              <label class="mode-option" data-mode="bajus-cash">
+                <input type="radio" name="deduction-mode" value="bajus-cash" />
+                <span class="mode-copy">
+                  <span class="mode-name">Official BAJUS Cash Buy-Back</span>
+                  <span class="mode-detail">80% Payout &middot; -20% Cut</span>
+                </span>
+              </label>
+
+              <label class="mode-option" data-mode="bajus-exchange">
+                <input type="radio" name="deduction-mode" value="bajus-exchange" />
+                <span class="mode-copy">
+                  <span class="mode-name">Official BAJUS Exchange</span>
+                  <span class="mode-detail">85% Payout &middot; -15% Cut</span>
+                </span>
+              </label>
+
+              <label class="mode-option" data-mode="custom">
+                <input type="radio" name="deduction-mode" value="custom" />
+                <span class="mode-copy">
+                  <span class="mode-name">Custom Ana Deduction</span>
+                  <span class="mode-detail">Step 1: Deduct Ana per Vori &middot; Step 2: Apply Rate Discount %</span>
+                </span>
+              </label>
+            </div>
+
+            <div id="custom-deduction-fields" class="sub-grid hidden">
+              <div class="input-box">
+                <label class="input-sub-label" for="input-ana-deducted">
+                  <span>Ana Deducted / Vori</span>
+                  <span class="input-sub-range">0–16 Ana</span>
+                </label>
+                <input
+                  id="input-ana-deducted"
+                  class="control-input"
+                  type="number"
+                  min="0"
+                  max="16"
+                  step="0.01"
+                  value="5"
+                  inputmode="decimal"
+                />
+              </div>
+
+              <div class="input-box">
+                <label class="input-sub-label" for="input-rate-discount">
+                  <span>Rate Discount %</span>
+                  <span class="input-sub-range">after Ana cut</span>
+                </label>
+                <input
+                  id="input-rate-discount"
+                  class="control-input"
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="0.01"
+                  value="16.78"
+                  inputmode="decimal"
+                />
+              </div>
+
+              <div class="formula-steps-note">
+                <strong>Step 1 (Weight Cut):</strong> Net Vori = Total Vori &times; (16 &minus; Ana
+                Deducted per Vori) / 16<br />
+                <strong>Step 2 (Rate Discount):</strong> Cash Payout = Net Vori &times; [Rate per Vori
+                &times; (1 &minus; Rate Discount % / 100)]
+              </div>
+            </div>
+          </div>
+
+          <div id="form-error" class="form-feedback is-error hidden" role="alert"></div>
+          <div id="form-warning" class="form-feedback is-warning hidden" role="status"></div>
+
+          <div class="actions-row">
+            <button type="button" id="reset-btn" class="btn btn-secondary">Reset</button>
+            <button type="submit" id="calculate-btn" class="btn btn-gold">Calculate</button>
+          </div>
+        </form>
+
+        <!-- Right Panel: Empty Ready State -> Calculated Results -->
+        <div id="results-area" class="results-stack" aria-live="polite">
+          <!-- Initial Ready State (before clicking Calculate) -->
+          <div id="empty-results-panel" class="empty-results-panel">
+            <h2 class="empty-results-title">Ready to Calculate</h2>
+            <p class="empty-results-desc">
+              BAJUS publishes official gold prices per gram. Enter the current BAJUS per-gram price
+              for each selected karat—the per-Vori rate (&times; 11.664 g) calculates automatically—and
+              click <strong>Calculate</strong> to view your payout.
+            </p>
+            <ul class="empty-steps">
+              <li>
+                <strong>1. Choose Karat(s):</strong> Select 22K, 21K, and/or 18K depending on the
+                gold you hold.
+              </li>
+              <li>
+                <strong>2. Enter Weight &amp; BAJUS Per-Gram Price:</strong> Fill in Vori, Ana, Roti
+                and the BAJUS rate per gram for each selected karat.
+              </li>
+              <li>
+                <strong>3. Click Calculate:</strong> Your auto-calculated Rate per Vori, total
+                grams, 100% market value, and sell-back cash payout will appear here.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Calculated Summary Bar -->
+          <div id="summary-bar" class="summary-bar hidden">
+            <div class="summary-metric">
+              <span class="metric-label">Total Decimal Vori</span>
+              <span class="metric-value" id="summary-vori">0.0000 Vori</span>
+              <span class="metric-sub" id="summary-karat-list">22K</span>
+            </div>
+
+            <div class="summary-metric">
+              <span class="metric-label">Total Weight in Grams</span>
+              <span class="metric-value" id="summary-grams">0.000 g</span>
+              <span class="metric-sub">11.664 g per Vori</span>
+            </div>
+
+            <div class="summary-metric">
+              <span class="metric-label">Total Ana</span>
+              <span class="metric-value" id="summary-ana">0.00 Ana</span>
+              <span class="metric-sub" id="summary-net-ana">16 Ana per Vori</span>
+            </div>
+
+            <div class="summary-metric">
+              <span class="metric-label">Estimated Total Payout</span>
+              <span class="metric-value" id="summary-total-payout">&#2547;0</span>
+              <span class="metric-sub" id="summary-mode-short">Local Market (74.81%)</span>
+            </div>
+          </div>
+
+          <!-- Calculated Karat-by-Karat Valuation -->
+          <div id="ledger-panel" class="ledger-panel hidden">
+            <div class="ledger-header">
+              <div>
+                <h2 class="ledger-title">Karat Valuation Results</h2>
+                <span class="ledger-subtitle" id="ledger-subtitle">
+                  Rate per Vori auto-calculated from your entered BAJUS per-gram price
+                </span>
+              </div>
+              <div class="ledger-actions">
+                <button type="button" id="copy-btn" class="btn btn-primary btn-copy">
+                  Copy Results
+                </button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="gold-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Karat &amp; Weight</th>
+                    <th scope="col" class="num-col">Rate / Vori (from Gram)</th>
+                    <th scope="col" class="num-col">100% Market Value (BDT)</th>
+                    <th scope="col" class="num-col payout-col">Estimated Sell-Back Cash Payout (BDT)</th>
+                  </tr>
+                </thead>
+                <tbody id="comparison-tbody"></tbody>
+                <tfoot id="comparison-tfoot" class="hidden"></tfoot>
+              </table>
+            </div>
+
+            <div id="comparison-cards" class="mobile-cards"></div>
+
+            <div class="ledger-note">
+              <span id="ledger-formula-note">
+                Payout equals 74.81% of 100% gross market value (-25.19% market cut).
+              </span>
+              <span>All figures rounded to nearest &#2547;1</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Formulas & Reference -->
+      <section id="formulas" class="reference-section">
+        <div class="container">
+          <h2 class="section-heading">Calculation Standards &amp; Formulas</h2>
+          <p class="section-lead">
+            All conversions run locally in your browser using standard Bangladesh jewellery weights
+            and the BAJUS per-gram rates you enter for 22K, 21K, and 18K gold.
+          </p>
+
+          <div class="ref-grid">
+            <div class="ref-card">
+              <h3>Weight Conversion</h3>
+              <ul class="ref-list">
+                <li>
+                  <span>1 Vori</span>
+                  <span class="ref-code">16 Ana</span>
+                </li>
+                <li>
+                  <span>1 Ana</span>
+                  <span class="ref-code">6 Roti</span>
+                </li>
+                <li>
+                  <span>Total Ana</span>
+                  <span class="ref-code">(Vori &times; 16) + Ana + (Roti / 6)</span>
+                </li>
+                <li>
+                  <span>Total Grams</span>
+                  <span class="ref-code">(Total Ana / 16) &times; 11.664 g</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="ref-card">
+              <h3>BAJUS Gram-to-Vori Rate</h3>
+              <ul class="ref-list">
+                <li>
+                  <span>Rate per Vori</span>
+                  <span class="ref-code">Gram Rate &times; 11.664</span>
+                </li>
+                <li>
+                  <span>22K / 21K / 18K</span>
+                  <span class="ref-code">91.6% / 87.5% / 75.0%</span>
+                </li>
+                <li>
+                  <span>Gross Market Value</span>
+                  <span class="ref-code">Total Grams &times; Gram Rate</span>
+                </li>
+                <li>
+                  <span>Equivalent Check</span>
+                  <span class="ref-code">Total Vori &times; Rate per Vori</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="ref-card">
+              <h3>Sell-Back Payout Modes</h3>
+              <ul class="ref-list">
+                <li>
+                  <span>Local Market Formula</span>
+                  <span class="ref-code">74.81% Payout</span>
+                </li>
+                <li>
+                  <span>BAJUS Cash Buy-Back</span>
+                  <span class="ref-code">80.00% Payout</span>
+                </li>
+                <li>
+                  <span>BAJUS Exchange</span>
+                  <span class="ref-code">85.00% Payout</span>
+                </li>
+                <li>
+                  <span>Custom Ana Deduction</span>
+                  <span class="ref-code">Net Vori &times; Discounted Rate</span>
+                </li>
+                <li>
+                  <span>Net Vori (Custom)</span>
+                  <span class="ref-code">Total Vori &times; (16 &minus; Ana/Vori) / 16</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="credit" class="site-footer">
+      <div class="container footer-inner">
+        <span>
+          Bangladesh Gold Market &amp; Sell-Back Calculator &middot; Offline-ready single-file edition
+        </span>
+        <span>
+          Created by
+          <a
+            id="credit-facebook-link"
+            class="credit-link"
+            href="https://www.facebook.com/Sirony15"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Shahidul Islam
+          </a>
+        </span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var KARATS = [
+          { id: '22k', label: '22K', purity: '91.6% Hallmarked' },
+          { id: '21k', label: '21K', purity: '87.5% Traditional' },
+          { id: '18k', label: '18K', purity: '75.0% Jewellery' }
+        ];
+
+        var MODE_CONFIG = {
+          local: {
+            label: 'Local Market Formula',
+            shortLabel: 'Local Market (74.81%)',
+            multiplier: 0.7481,
+            note: 'Payout equals 74.81% of 100% gross market value (-25.19% market cut).'
+          },
+          'bajus-cash': {
+            label: 'Official BAJUS Cash Buy-Back',
+            shortLabel: 'BAJUS Cash (80%)',
+            multiplier: 0.8,
+            note: 'Payout equals 80.00% of 100% gross market value (-20.00% BAJUS buy-back cut).'
+          },
+          'bajus-exchange': {
+            label: 'Official BAJUS Exchange',
+            shortLabel: 'BAJUS Exchange (85%)',
+            multiplier: 0.85,
+            note: 'Payout equals 85.00% of 100% gross market value (-15.00% exchange deduction).'
+          },
+          custom: {
+            label: 'Custom Ana Deduction',
+            shortLabel: 'Custom Ana Deduction',
+            multiplier: null,
+            note: 'Step 1: Deduct Ana per Vori from weight. Step 2: Apply rate discount % to the remaining net Vori.'
+          }
+        };
+
+        var DEFAULTS = {
+          selectedKarats: { '22k': true, '21k': false, '18k': false },
+          vori: 1,
+          ana: 0,
+          roti: 0,
+          mode: 'local',
+          anaDeducted: 5,
+          rateDiscountPct: 16.78
+        };
+
+        var selectedKarats = {
+          '22k': true,
+          '21k': false,
+          '18k': false
+        };
+
+        var hasCalculated = false;
+        var lastCopyPayload = '';
+        var copyResetTimer = null;
+
+        var elForm = document.getElementById('calc-form');
+        var elKaratButtons = document.querySelectorAll('[data-karat-toggle]');
+        var elModeRadios = document.querySelectorAll('input[name="deduction-mode"]');
+        var elModeOptions = document.querySelectorAll('.mode-option');
+        var elCustomDeductionFields = document.getElementById('custom-deduction-fields');
+        var elAnaDeducted = document.getElementById('input-ana-deducted');
+        var elRateDiscount = document.getElementById('input-rate-discount');
+
+        var elFormError = document.getElementById('form-error');
+        var elFormWarning = document.getElementById('form-warning');
+        var elResetBtn = document.getElementById('reset-btn');
+        var elCopyBtn = document.getElementById('copy-btn');
+
+        var elEmptyPanel = document.getElementById('empty-results-panel');
+        var elSummaryBar = document.getElementById('summary-bar');
+        var elLedgerPanel = document.getElementById('ledger-panel');
+
+        var elSummaryVori = document.getElementById('summary-vori');
+        var elSummaryKaratList = document.getElementById('summary-karat-list');
+        var elSummaryGrams = document.getElementById('summary-grams');
+        var elSummaryAna = document.getElementById('summary-ana');
+        var elSummaryNetAna = document.getElementById('summary-net-ana');
+        var elSummaryTotalPayout = document.getElementById('summary-total-payout');
+        var elSummaryModeShort = document.getElementById('summary-mode-short');
+
+        var elLedgerSubtitle = document.getElementById('ledger-subtitle');
+        var elLedgerFormulaNote = document.getElementById('ledger-formula-note');
+        var elTbody = document.getElementById('comparison-tbody');
+        var elTfoot = document.getElementById('comparison-tfoot');
+        var elCards = document.getElementById('comparison-cards');
+
+        function getEl(id) {
+          return document.getElementById(id);
+        }
+
+        function parseSafeNumber(el, minVal, maxVal) {
+          var raw = parseFloat(el.value);
+          if (!Number.isFinite(raw) || raw < minVal) {
+            return minVal;
+          }
+          if (typeof maxVal === 'number' && raw > maxVal) {
+            return maxVal;
+          }
+          return raw;
+        }
+
+        function formatBDT(amount) {
+          var rounded = Math.round(amount);
+          return '\u09F3' + rounded.toLocaleString('en-IN');
+        }
+
+        function getSelectedMode() {
+          for (var i = 0; i < elModeRadios.length; i++) {
+            if (elModeRadios[i].checked) {
+              return elModeRadios[i].value;
+            }
+          }
+          return 'local';
+        }
+
+        function syncKaratSelectionUI() {
+          for (var i = 0; i < KARATS.length; i++) {
+            var k = KARATS[i];
+            var isOn = Boolean(selectedKarats[k.id]);
+            var btn = document.querySelector('[data-karat-toggle="' + k.id + '"]');
+            var checkSpan = document.querySelector('[data-check-for="' + k.id + '"]');
+            var block = document.querySelector('[data-karat-block="' + k.id + '"]');
+
+            if (btn) {
+              btn.classList.toggle('is-active', isOn);
+              btn.setAttribute('aria-pressed', String(isOn));
+            }
+            if (checkSpan) {
+              checkSpan.textContent = isOn ? 'Selected' : 'Add';
+            }
+            if (block) {
+              block.classList.toggle('hidden', !isOn);
+            }
+          }
+        }
+
+        function syncModeUI(activeMode) {
+          for (var i = 0; i < elModeOptions.length; i++) {
+            var opt = elModeOptions[i];
+            opt.classList.toggle('is-active', opt.getAttribute('data-mode') === activeMode);
+          }
+          elCustomDeductionFields.classList.toggle('hidden', activeMode !== 'custom');
+        }
+
+        function clearMessages() {
+          elFormError.textContent = '';
+          elFormError.classList.add('hidden');
+          elFormWarning.textContent = '';
+          elFormWarning.classList.add('hidden');
+        }
+
+        function showError(msg) {
+          elFormError.textContent = msg;
+          elFormError.classList.remove('hidden');
+        }
+
+        function showWarning(msg) {
+          elFormWarning.textContent = msg;
+          elFormWarning.classList.remove('hidden');
+        }
+
+        function hideResults() {
+          hasCalculated = false;
+          elEmptyPanel.classList.remove('hidden');
+          elSummaryBar.classList.add('hidden');
+          elLedgerPanel.classList.add('hidden');
+          lastCopyPayload = '';
+        }
+
+        function revealResults() {
+          hasCalculated = true;
+          elEmptyPanel.classList.add('hidden');
+          elSummaryBar.classList.remove('hidden');
+          elLedgerPanel.classList.remove('hidden');
+        }
+
+        function updateVoriPreview(karatId) {
+          var elGram = getEl('rate-gram-' + karatId);
+          var elPreview = getEl('preview-vori-' + karatId);
+          if (!elGram || !elPreview) return;
+          var gramRate = parseFloat(elGram.value);
+          if (Number.isFinite(gramRate) && gramRate > 0) {
+            elPreview.textContent = formatBDT(gramRate * 11.664) + ' / Vori';
+          } else {
+            elPreview.textContent = '\u2014';
+          }
+        }
+
+        function updateAllVoriPreviews() {
+          for (var i = 0; i < KARATS.length; i++) {
+            updateVoriPreview(KARATS[i].id);
+          }
+        }
+
+        function calculateAndRender() {
+          clearMessages();
+
+          var activeKarats = [];
+          for (var i = 0; i < KARATS.length; i++) {
+            if (selectedKarats[KARATS[i].id]) {
+              activeKarats.push(KARATS[i]);
+            }
+          }
+
+          if (activeKarats.length === 0) {
+            showError('Please select at least one karat (22K, 21K, or 18K).');
+            return;
+          }
+
+          var mode = getSelectedMode();
+          var modeCfg = MODE_CONFIG[mode];
+          var rawAnaDeducted = parseFloat(elAnaDeducted.value);
+          var anaDeductedPerVori = parseSafeNumber(elAnaDeducted, 0, 16);
+          var rateDiscountPct = parseSafeNumber(elRateDiscount, 0, 100);
+
+          var warnings = [];
+          if (mode === 'custom' && Number.isFinite(rawAnaDeducted) && rawAnaDeducted > 16) {
+            warnings.push('Ana Deducted per Vori capped at 16 (1 Vori = 16 Ana).');
+          }
+          var missingRateKarats = [];
+          var calculatedItems = [];
+
+          for (var idx = 0; idx < activeKarats.length; idx++) {
+            var k = activeKarats[idx];
+            var elVori = getEl('vori-' + k.id);
+            var elAna = getEl('ana-' + k.id);
+            var elRoti = getEl('roti-' + k.id);
+            var elGramRate = getEl('rate-gram-' + k.id);
+
+            var rawAna = parseFloat(elAna.value);
+            var rawRoti = parseFloat(elRoti.value);
+            if (Number.isFinite(rawAna) && rawAna > 15.99) {
+              warnings.push(k.label + ' Ana capped at 15.99 (16 Ana = 1 Vori).');
+            }
+            if (Number.isFinite(rawRoti) && rawRoti > 5.99) {
+              warnings.push(k.label + ' Roti capped at 5.99 (6 Roti = 1 Ana).');
+            }
+
+            var vori = parseSafeNumber(elVori, 0);
+            var ana = parseSafeNumber(elAna, 0, 15.99);
+            var roti = parseSafeNumber(elRoti, 0, 5.99);
+            var rawGramRate = parseFloat(elGramRate.value);
+
+            if (!Number.isFinite(rawGramRate) || rawGramRate <= 0) {
+              missingRateKarats.push(k.label);
+              continue;
+            }
+
+            var ratePerVori = rawGramRate * 11.664;
+            var totalAna = vori * 16 + ana + roti / 6;
+            var totalVori = totalAna / 16;
+            var totalGrams = totalVori * 11.664;
+            var deductedAna = mode === 'custom' ? totalVori * anaDeductedPerVori : 0;
+            var netAna = mode === 'custom' ? Math.max(0, totalAna - deductedAna) : totalAna;
+            var netVori = netAna / 16;
+            var discountedVoriRate = ratePerVori * (1 - rateDiscountPct / 100);
+
+            var grossValue = totalVori * ratePerVori;
+            var sellBackValue =
+              mode === 'custom'
+                ? netVori * discountedVoriRate
+                : grossValue * modeCfg.multiplier;
+            var deductionAmount = Math.max(0, grossValue - sellBackValue);
+
+            calculatedItems.push({
+              id: k.id,
+              label: k.label,
+              purity: k.purity,
+              vori: vori,
+              ana: ana,
+              roti: roti,
+              totalAna: totalAna,
+              deductedAna: deductedAna,
+              netAna: netAna,
+              netVori: netVori,
+              totalVori: totalVori,
+              totalGrams: totalGrams,
+              gramRate: rawGramRate,
+              ratePerVori: ratePerVori,
+              discountedVoriRate: discountedVoriRate,
+              grossValue: grossValue,
+              sellBackValue: sellBackValue,
+              deductionAmount: deductionAmount
+            });
+          }
+
+          if (missingRateKarats.length > 0) {
+            showError(
+              'Please enter the official BAJUS Rate per Gram for ' +
+                missingRateKarats.join(', ') +
+                ' before calculating.'
+            );
+            return;
+          }
+
+          if (warnings.length > 0) {
+            showWarning(warnings.join(' '));
+          }
+
+          var grandVori = 0;
+          var grandGrams = 0;
+          var grandAna = 0;
+          var grandDeductedAna = 0;
+          var grandNetAna = 0;
+          var grandGross = 0;
+          var grandPayout = 0;
+          var grandCut = 0;
+          var karatLabels = [];
+
+          var rowsHtml = '';
+          var cardsHtml = '';
+          var copyLines = [
+            'Bangladesh Gold Market & Sell-Back Calculation',
+            'Mode: ' +
+              (mode === 'custom'
+                ? 'Custom Ana Deduction (' +
+                  anaDeductedPerVori +
+                  ' Ana/Vori weight cut, then ' +
+                  rateDiscountPct +
+                  '% rate discount on net weight)'
+                : modeCfg.label + ' (' + (modeCfg.multiplier * 100).toFixed(2) + '% Payout)'),
+            ''
+          ];
+
+          for (var j = 0; j < calculatedItems.length; j++) {
+            var item = calculatedItems[j];
+            grandVori += item.totalVori;
+            grandGrams += item.totalGrams;
+            grandAna += item.totalAna;
+            grandDeductedAna += item.deductedAna;
+            grandNetAna += item.netAna;
+            grandGross += item.grossValue;
+            grandPayout += item.sellBackValue;
+            grandCut += item.deductionAmount;
+            karatLabels.push(item.label);
+
+            var formattedGramRate = formatBDT(item.gramRate);
+            var formattedVoriRate = formatBDT(item.ratePerVori);
+            var formattedGross = formatBDT(item.grossValue);
+            var formattedPayout = formatBDT(item.sellBackValue);
+            var formattedCut = formatBDT(item.deductionAmount);
+            var weightText =
+              item.vori +
+              'V ' +
+              item.ana +
+              'A ' +
+              item.roti +
+              'R (' +
+              item.totalVori.toFixed(4) +
+              ' Vori / ' +
+              item.totalGrams.toFixed(3) +
+              ' g)';
+            var payoutSubText =
+              mode === 'custom'
+                ? 'Net ' +
+                  item.netVori.toFixed(4) +
+                  'V &times; ' +
+                  formatBDT(item.discountedVoriRate) +
+                  ' &middot; Cut: -' +
+                  formattedCut
+                : 'Cut: -' + formattedCut;
+
+            rowsHtml +=
+              '<tr>' +
+              '<td>' +
+              '<span class="karat-name">' +
+              item.label +
+              ' Gold</span>' +
+              '<span class="karat-purity">' +
+              weightText +
+              '</span>' +
+              '</td>' +
+              '<td class="num-col">' +
+              '<span class="mono-figure">' +
+              formattedVoriRate +
+              '</span>' +
+              '<span class="sub-figure">' +
+              formattedGramRate +
+              ' / g &times; 11.664</span>' +
+              '</td>' +
+              '<td class="num-col">' +
+              '<span class="mono-figure">' +
+              formattedGross +
+              '</span>' +
+              '</td>' +
+              '<td class="num-col payout-col">' +
+              '<span class="payout-amount">' +
+              formattedPayout +
+              '</span>' +
+              '<span class="sub-figure">' +
+              payoutSubText +
+              '</span>' +
+              '</td>' +
+              '</tr>';
+
+            cardsHtml +=
+              '<div class="karat-card">' +
+              '<div class="karat-card-top">' +
+              '<div>' +
+              '<span class="karat-name">' +
+              item.label +
+              ' Gold</span>' +
+              '<span class="karat-purity">' +
+              weightText +
+              '</span>' +
+              '</div>' +
+              '<div style="text-align:right">' +
+              '<span class="mono-figure">' +
+              formattedVoriRate +
+              ' / Vori</span>' +
+              '<span class="sub-figure">' +
+              formattedGramRate +
+              ' / g</span>' +
+              '</div>' +
+              '</div>' +
+              '<div class="karat-card-rows">' +
+              '<div class="karat-card-row">' +
+              '<span class="karat-card-label">100% Market Value</span>' +
+              '<span class="mono-figure">' +
+              formattedGross +
+              '</span>' +
+              '</div>' +
+              '<div class="karat-card-row karat-card-payout">' +
+              '<span class="karat-card-label"><strong>Estimated Sell-Back</strong><br><small>' +
+              payoutSubText +
+              '</small></span>' +
+              '<span class="payout-amount">' +
+              formattedPayout +
+              '</span>' +
+              '</div>' +
+              '</div>' +
+              '</div>';
+
+            copyLines.push(
+              item.label +
+                ' | Weight: ' +
+                weightText +
+                ' | Rate/Gram: ' +
+                formattedGramRate +
+                ' | Rate/Vori: ' +
+                formattedVoriRate +
+                ' | 100% Market: ' +
+                formattedGross +
+                ' | Sell-Back: ' +
+                formattedPayout
+            );
+          }
+
+          if (calculatedItems.length > 1) {
+            elTfoot.innerHTML =
+              '<tr>' +
+              '<td>' +
+              '<span class="karat-name">Combined Total (' +
+              karatLabels.join(' + ') +
+              ')</span>' +
+              '<span class="karat-purity">' +
+              grandVori.toFixed(4) +
+              ' Vori / ' +
+              grandGrams.toFixed(3) +
+              ' g</span>' +
+              '</td>' +
+              '<td class="num-col"><span class="karat-purity">&mdash;</span></td>' +
+              '<td class="num-col"><span class="mono-figure"><strong>' +
+              formatBDT(grandGross) +
+              '</strong></span></td>' +
+              '<td class="num-col payout-col">' +
+              '<span class="payout-amount">' +
+              formatBDT(grandPayout) +
+              '</span>' +
+              '<span class="sub-figure">Total Cut: -' +
+              formatBDT(grandCut) +
+              '</span>' +
+              '</td>' +
+              '</tr>';
+            elTfoot.classList.remove('hidden');
+
+            cardsHtml +=
+              '<div class="karat-card">' +
+              '<div class="karat-card-top">' +
+              '<div>' +
+              '<span class="karat-name">Combined Total</span>' +
+              '<span class="karat-purity">' +
+              grandVori.toFixed(4) +
+              ' Vori / ' +
+              grandGrams.toFixed(3) +
+              ' g</span>' +
+              '</div>' +
+              '</div>' +
+              '<div class="karat-card-rows">' +
+              '<div class="karat-card-row">' +
+              '<span class="karat-card-label">Total 100% Market Value</span>' +
+              '<span class="mono-figure"><strong>' +
+              formatBDT(grandGross) +
+              '</strong></span>' +
+              '</div>' +
+              '<div class="karat-card-row karat-card-payout">' +
+              '<span class="karat-card-label"><strong>Total Sell-Back Cash</strong><br><small>Total Cut: -' +
+              formatBDT(grandCut) +
+              '</small></span>' +
+              '<span class="payout-amount">' +
+              formatBDT(grandPayout) +
+              '</span>' +
+              '</div>' +
+              '</div>' +
+              '</div>';
+
+            copyLines.push('');
+            copyLines.push(
+              'Combined Total | 100% Market: ' +
+                formatBDT(grandGross) +
+                ' | Sell-Back: ' +
+                formatBDT(grandPayout)
+            );
+          } else {
+            elTfoot.innerHTML = '';
+            elTfoot.classList.add('hidden');
+          }
+
+          elSummaryVori.textContent = grandVori.toFixed(4) + ' Vori';
+          elSummaryKaratList.textContent = karatLabels.join(' + ') + ' Gold';
+          elSummaryGrams.textContent = grandGrams.toFixed(3) + ' g';
+          elSummaryAna.textContent = grandAna.toFixed(2) + ' Ana';
+          elSummaryNetAna.textContent =
+            mode === 'custom'
+              ? 'Net: ' + grandNetAna.toFixed(2) + ' Ana (-' + grandDeductedAna.toFixed(2) + ' Ana)'
+              : '16 Ana per Vori';
+          elSummaryTotalPayout.textContent = formatBDT(grandPayout);
+          elSummaryModeShort.textContent =
+            mode === 'custom'
+              ? 'Custom (-' + anaDeductedPerVori + ' Ana/Vori, -' + rateDiscountPct + '%)'
+              : modeCfg.shortLabel;
+
+          elLedgerSubtitle.textContent =
+            'Rate per Vori auto-calculated from your entered BAJUS per-gram price' +
+            (calculatedItems.length > 1 ? 's' : '');
+          elLedgerFormulaNote.textContent =
+            mode === 'custom'
+              ? 'Step 1: Deducts ' +
+                anaDeductedPerVori.toFixed(2) +
+                ' Ana per Vori (' +
+                grandDeductedAna.toFixed(2) +
+                ' Ana total). Step 2: Applies ' +
+                rateDiscountPct.toFixed(2) +
+                '% rate discount on remaining Net Vori.'
+              : modeCfg.note;
+
+          elTbody.innerHTML = rowsHtml;
+          elCards.innerHTML = cardsHtml;
+          lastCopyPayload = copyLines.join('\n');
+
+          revealResults();
+        }
+
+        function resetCalculator() {
+          selectedKarats['22k'] = DEFAULTS.selectedKarats['22k'];
+          selectedKarats['21k'] = DEFAULTS.selectedKarats['21k'];
+          selectedKarats['18k'] = DEFAULTS.selectedKarats['18k'];
+
+          for (var i = 0; i < KARATS.length; i++) {
+            var id = KARATS[i].id;
+            getEl('vori-' + id).value = DEFAULTS.vori;
+            getEl('ana-' + id).value = DEFAULTS.ana;
+            getEl('roti-' + id).value = DEFAULTS.roti;
+            getEl('rate-gram-' + id).value = '';
+          }
+
+          elAnaDeducted.value = DEFAULTS.anaDeducted;
+          elRateDiscount.value = DEFAULTS.rateDiscountPct;
+
+          for (var j = 0; j < elModeRadios.length; j++) {
+            elModeRadios[j].checked = elModeRadios[j].value === DEFAULTS.mode;
+          }
+
+          syncKaratSelectionUI();
+          syncModeUI(DEFAULTS.mode);
+          updateAllVoriPreviews();
+          clearMessages();
+          hideResults();
+        }
+
+        function setCopiedFeedback() {
+          elCopyBtn.textContent = 'Copied!';
+          elCopyBtn.classList.add('is-copied');
+
+          if (copyResetTimer) {
+            clearTimeout(copyResetTimer);
+          }
+          copyResetTimer = setTimeout(function () {
+            elCopyBtn.textContent = 'Copy Results';
+            elCopyBtn.classList.remove('is-copied');
+          }, 2000);
+        }
+
+        function copyResults() {
+          if (!lastCopyPayload) return;
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(lastCopyPayload).then(
+              function () {
+                setCopiedFeedback();
+              },
+              function () {
+                fallbackCopy(lastCopyPayload);
+              }
+            );
+          } else {
+            fallbackCopy(lastCopyPayload);
+          }
+        }
+
+        function fallbackCopy(text) {
+          var textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          try {
+            document.execCommand('copy');
+            setCopiedFeedback();
+          } catch (err) {
+            // Ignore clipboard restriction failures gracefully
+          }
+          document.body.removeChild(textarea);
+        }
+
+        // Toggle Karats (always keep at least 1 selected)
+        for (var b = 0; b < elKaratButtons.length; b++) {
+          elKaratButtons[b].addEventListener('click', function () {
+            var kId = this.getAttribute('data-karat-toggle');
+            var countSelected = 0;
+            for (var x = 0; x < KARATS.length; x++) {
+              if (selectedKarats[KARATS[x].id]) countSelected++;
+            }
+            if (selectedKarats[kId] && countSelected === 1) {
+              showWarning('At least one karat must stay selected.');
+              return;
+            }
+            clearMessages();
+            selectedKarats[kId] = !selectedKarats[kId];
+            syncKaratSelectionUI();
+            if (hasCalculated) {
+              hideResults();
+            }
+          });
+        }
+
+        // Live per-Vori preview as user types per-gram price
+        for (var kIdx = 0; kIdx < KARATS.length; kIdx++) {
+          (function (karatId) {
+            getEl('rate-gram-' + karatId).addEventListener('input', function () {
+              updateVoriPreview(karatId);
+              if (hasCalculated) {
+                hideResults();
+              }
+            });
+            getEl('vori-' + karatId).addEventListener('input', function () {
+              if (hasCalculated) hideResults();
+            });
+            getEl('ana-' + karatId).addEventListener('input', function () {
+              if (hasCalculated) hideResults();
+            });
+            getEl('roti-' + karatId).addEventListener('input', function () {
+              if (hasCalculated) hideResults();
+            });
+          })(KARATS[kIdx].id);
+        }
+
+        elAnaDeducted.addEventListener('input', function () {
+          if (hasCalculated) hideResults();
+        });
+        elRateDiscount.addEventListener('input', function () {
+          if (hasCalculated) hideResults();
+        });
+
+        // Mode radio listeners
+        for (var r = 0; r < elModeRadios.length; r++) {
+          elModeRadios[r].addEventListener('change', function () {
+            syncModeUI(getSelectedMode());
+            if (hasCalculated) {
+              calculateAndRender();
+            }
+          });
+        }
+
+        // Submit / Calculate handler
+        elForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          calculateAndRender();
+        });
+
+        elResetBtn.addEventListener('click', resetCalculator);
+        elCopyBtn.addEventListener('click', copyResults);
+
+        // Initial UI sync (results stay hidden until Calculate is clicked)
+        syncKaratSelectionUI();
+        syncModeUI(getSelectedMode());
+        updateAllVoriPreviews();
+      })();
+    </script>
+  </body>
+</html>
