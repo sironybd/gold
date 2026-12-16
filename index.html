@@ -1478,8 +1478,10 @@
               <label class="mode-option is-active" data-mode="local">
                 <input type="radio" name="deduction-mode" value="local" checked />
                 <span class="mode-copy">
-                  <span class="mode-name">Local Market Formula</span>
-                  <span class="mode-detail">74.81% Payout &middot; -25.19% Cut</span>
+                  <span class="mode-name">Local Market Standard (Ana Cut First)</span>
+                  <span class="mode-detail">
+                    22K: 1.5 &middot; 21K: 2.0 &middot; 18K: 2.5 Ana/Vori + 16.8% rate discount
+                  </span>
                 </span>
               </label>
 
@@ -1502,8 +1504,10 @@
               <label class="mode-option" data-mode="custom">
                 <input type="radio" name="deduction-mode" value="custom" />
                 <span class="mode-copy">
-                  <span class="mode-name">Custom Ana Deduction</span>
-                  <span class="mode-detail">Step 1: Deduct Ana per Vori &middot; Step 2: Apply Rate Discount %</span>
+                  <span class="mode-name">Custom Ana &amp; Rate Deduction</span>
+                  <span class="mode-detail">
+                    Enter your own Ana/Vori cut first &amp; rate discount %
+                  </span>
                 </span>
               </label>
             </div>
@@ -1521,7 +1525,7 @@
                   min="0"
                   max="16"
                   step="0.01"
-                  value="5"
+                  value="1.5"
                   inputmode="decimal"
                 />
               </div>
@@ -1538,15 +1542,15 @@
                   min="0"
                   max="100"
                   step="0.01"
-                  value="16.78"
+                  value="16.8"
                   inputmode="decimal"
                 />
               </div>
 
               <div class="formula-steps-note">
-                <strong>Step 1 (Weight Cut):</strong> Net Vori = Total Vori &times; (16 &minus; Ana
-                Deducted per Vori) / 16<br />
-                <strong>Step 2 (Rate Discount):</strong> Cash Payout = Net Vori &times; [Rate per Vori
+                <strong>Step 1 (Ana Cut First):</strong> Net Vori = Total Vori &times; (16 &minus; Ana
+                Deducted / Vori) / 16<br />
+                <strong>Step 2 (Rate Discount):</strong> Cash Payout = Net Vori &times; [Rate / Vori
                 &times; (1 &minus; Rate Discount % / 100)]
               </div>
             </div>
@@ -1590,27 +1594,27 @@
           <!-- Calculated Summary Bar -->
           <div id="summary-bar" class="summary-bar hidden">
             <div class="summary-metric">
-              <span class="metric-label">Total Decimal Vori</span>
+              <span class="metric-label">Gross Weight</span>
               <span class="metric-value" id="summary-vori">0.0000 Vori</span>
-              <span class="metric-sub" id="summary-karat-list">22K</span>
+              <span class="metric-sub" id="summary-grams">0.000 g &middot; 0.00 Ana</span>
             </div>
 
             <div class="summary-metric">
-              <span class="metric-label">Total Weight in Grams</span>
-              <span class="metric-value" id="summary-grams">0.000 g</span>
-              <span class="metric-sub">11.664 g per Vori</span>
+              <span class="metric-label">Net Weight (After Ana Cut)</span>
+              <span class="metric-value" id="summary-net-vori">0.0000 Vori</span>
+              <span class="metric-sub" id="summary-net-ana">0.00 Ana</span>
             </div>
 
             <div class="summary-metric">
-              <span class="metric-label">Total Ana</span>
-              <span class="metric-value" id="summary-ana">0.00 Ana</span>
-              <span class="metric-sub" id="summary-net-ana">16 Ana per Vori</span>
+              <span class="metric-label">100% Market Value</span>
+              <span class="metric-value" id="summary-gross-total">&#2547;0</span>
+              <span class="metric-sub" id="summary-karat-list">22K Gold</span>
             </div>
 
             <div class="summary-metric">
               <span class="metric-label">Estimated Total Payout</span>
               <span class="metric-value" id="summary-total-payout">&#2547;0</span>
-              <span class="metric-sub" id="summary-mode-short">Local Market (74.81%)</span>
+              <span class="metric-sub" id="summary-mode-short">Local Market Standard</span>
             </div>
           </div>
 
@@ -1620,7 +1624,7 @@
               <div>
                 <h2 class="ledger-title">Karat Valuation Results</h2>
                 <span class="ledger-subtitle" id="ledger-subtitle">
-                  Rate per Vori auto-calculated from your entered BAJUS per-gram price
+                  Step 1: Ana cut applied first &middot; Step 2: Rate discount applied to net Vori
                 </span>
               </div>
               <div class="ledger-actions">
@@ -1634,10 +1638,11 @@
               <table class="gold-table">
                 <thead>
                   <tr>
-                    <th scope="col">Karat &amp; Weight</th>
-                    <th scope="col" class="num-col">Rate / Vori (from Gram)</th>
-                    <th scope="col" class="num-col">100% Market Value (BDT)</th>
-                    <th scope="col" class="num-col payout-col">Estimated Sell-Back Cash Payout (BDT)</th>
+                    <th scope="col">Karat &amp; Gross Weight</th>
+                    <th scope="col" class="num-col">Rate / Vori</th>
+                    <th scope="col" class="num-col">After Ana Cut</th>
+                    <th scope="col" class="num-col">100% Market Value</th>
+                    <th scope="col" class="num-col payout-col">Estimated Sell-Back Cash Payout</th>
                   </tr>
                 </thead>
                 <tbody id="comparison-tbody"></tbody>
@@ -1649,7 +1654,7 @@
 
             <div class="ledger-note">
               <span id="ledger-formula-note">
-                Payout equals 74.81% of 100% gross market value (-25.19% market cut).
+                Step 1: Ana cut per Vori &middot; Step 2: 16.8% rate discount on remaining net Vori.
               </span>
               <span>All figures rounded to nearest &#2547;1</span>
             </div>
@@ -1715,24 +1720,24 @@
               <h3>Sell-Back Payout Modes</h3>
               <ul class="ref-list">
                 <li>
-                  <span>Local Market Formula</span>
-                  <span class="ref-code">74.81% Payout</span>
+                  <span>Local Market (22K)</span>
+                  <span class="ref-code">1.5 Ana/V + 16.8% (75.40%)</span>
                 </li>
                 <li>
-                  <span>BAJUS Cash Buy-Back</span>
-                  <span class="ref-code">80.00% Payout</span>
+                  <span>Local Market (21K)</span>
+                  <span class="ref-code">2.0 Ana/V + 16.8% (72.80%)</span>
                 </li>
                 <li>
-                  <span>BAJUS Exchange</span>
-                  <span class="ref-code">85.00% Payout</span>
+                  <span>Local Market (18K)</span>
+                  <span class="ref-code">2.5 Ana/V + 16.8% (70.20%)</span>
                 </li>
                 <li>
-                  <span>Custom Ana Deduction</span>
+                  <span>BAJUS Cash / Exchange</span>
+                  <span class="ref-code">80.00% / 85.00%</span>
+                </li>
+                <li>
+                  <span>Custom Formula</span>
                   <span class="ref-code">Net Vori &times; Discounted Rate</span>
-                </li>
-                <li>
-                  <span>Net Vori (Custom)</span>
-                  <span class="ref-code">Total Vori &times; (16 &minus; Ana/Vori) / 16</span>
                 </li>
               </ul>
             </div>
@@ -1765,18 +1770,20 @@
       (function () {
         'use strict';
 
+        var LOCAL_RATE_DISCOUNT_PCT = 16.8;
+
         var KARATS = [
-          { id: '22k', label: '22K', purity: '91.6% Hallmarked' },
-          { id: '21k', label: '21K', purity: '87.5% Traditional' },
-          { id: '18k', label: '18K', purity: '75.0% Jewellery' }
+          { id: '22k', label: '22K', purity: '91.6% Hallmarked', localAnaCut: 1.5 },
+          { id: '21k', label: '21K', purity: '87.5% Traditional', localAnaCut: 2.0 },
+          { id: '18k', label: '18K', purity: '75.0% Jewellery', localAnaCut: 2.5 }
         ];
 
         var MODE_CONFIG = {
           local: {
-            label: 'Local Market Formula',
-            shortLabel: 'Local Market (74.81%)',
-            multiplier: 0.7481,
-            note: 'Payout equals 74.81% of 100% gross market value (-25.19% market cut).'
+            label: 'Local Market Standard',
+            shortLabel: 'Local Market (Ana Cut + 16.8%)',
+            multiplier: null,
+            note: 'Step 1: Deducts 1.5 Ana (22K), 2.0 Ana (21K), or 2.5 Ana (18K) per Vori. Step 2: Applies 16.8% rate discount on remaining Net Vori.'
           },
           'bajus-cash': {
             label: 'Official BAJUS Cash Buy-Back',
@@ -1791,10 +1798,10 @@
             note: 'Payout equals 85.00% of 100% gross market value (-15.00% exchange deduction).'
           },
           custom: {
-            label: 'Custom Ana Deduction',
-            shortLabel: 'Custom Ana Deduction',
+            label: 'Custom Ana & Rate Deduction',
+            shortLabel: 'Custom Deduction',
             multiplier: null,
-            note: 'Step 1: Deduct Ana per Vori from weight. Step 2: Apply rate discount % to the remaining net Vori.'
+            note: 'Step 1: Deducts custom Ana per Vori from weight. Step 2: Applies custom rate discount % to remaining Net Vori.'
           }
         };
 
@@ -1804,8 +1811,8 @@
           ana: 0,
           roti: 0,
           mode: 'local',
-          anaDeducted: 5,
-          rateDiscountPct: 16.78
+          anaDeducted: 1.5,
+          rateDiscountPct: 16.8
         };
 
         var selectedKarats = {
@@ -1836,10 +1843,11 @@
         var elLedgerPanel = document.getElementById('ledger-panel');
 
         var elSummaryVori = document.getElementById('summary-vori');
-        var elSummaryKaratList = document.getElementById('summary-karat-list');
         var elSummaryGrams = document.getElementById('summary-grams');
-        var elSummaryAna = document.getElementById('summary-ana');
+        var elSummaryNetVori = document.getElementById('summary-net-vori');
         var elSummaryNetAna = document.getElementById('summary-net-ana');
+        var elSummaryGrossTotal = document.getElementById('summary-gross-total');
+        var elSummaryKaratList = document.getElementById('summary-karat-list');
         var elSummaryTotalPayout = document.getElementById('summary-total-payout');
         var elSummaryModeShort = document.getElementById('summary-mode-short');
 
@@ -1974,9 +1982,10 @@
 
           var mode = getSelectedMode();
           var modeCfg = MODE_CONFIG[mode];
+          var isTwoStepAnaMode = mode === 'local' || mode === 'custom';
           var rawAnaDeducted = parseFloat(elAnaDeducted.value);
-          var anaDeductedPerVori = parseSafeNumber(elAnaDeducted, 0, 16);
-          var rateDiscountPct = parseSafeNumber(elRateDiscount, 0, 100);
+          var customAnaPerVori = parseSafeNumber(elAnaDeducted, 0, 16);
+          var customRateDiscountPct = parseSafeNumber(elRateDiscount, 0, 100);
 
           var warnings = [];
           if (mode === 'custom' && Number.isFinite(rawAnaDeducted) && rawAnaDeducted > 16) {
@@ -2015,17 +2024,30 @@
             var totalAna = vori * 16 + ana + roti / 6;
             var totalVori = totalAna / 16;
             var totalGrams = totalVori * 11.664;
-            var deductedAna = mode === 'custom' ? totalVori * anaDeductedPerVori : 0;
-            var netAna = mode === 'custom' ? Math.max(0, totalAna - deductedAna) : totalAna;
-            var netVori = netAna / 16;
-            var discountedVoriRate = ratePerVori * (1 - rateDiscountPct / 100);
 
+            // Step 1: Ana Cut First
+            var anaCutPerVori =
+              mode === 'local' ? k.localAnaCut : mode === 'custom' ? customAnaPerVori : 0;
+            var rateDiscountPct =
+              mode === 'local'
+                ? LOCAL_RATE_DISCOUNT_PCT
+                : mode === 'custom'
+                  ? customRateDiscountPct
+                  : 0;
+
+            var deductedAna = isTwoStepAnaMode ? totalVori * anaCutPerVori : 0;
+            var netAna = isTwoStepAnaMode ? Math.max(0, totalAna - deductedAna) : totalAna;
+            var netVori = netAna / 16;
+            var netGrams = netVori * 11.664;
+
+            // Step 2: Rate Discount on Remaining Net Weight (or BAJUS flat %)
+            var discountedVoriRate = ratePerVori * (1 - rateDiscountPct / 100);
             var grossValue = totalVori * ratePerVori;
-            var sellBackValue =
-              mode === 'custom'
-                ? netVori * discountedVoriRate
-                : grossValue * modeCfg.multiplier;
+            var sellBackValue = isTwoStepAnaMode
+              ? netVori * discountedVoriRate
+              : grossValue * modeCfg.multiplier;
             var deductionAmount = Math.max(0, grossValue - sellBackValue);
+            var netPayoutPct = grossValue > 0 ? (sellBackValue / grossValue) * 100 : 0;
 
             calculatedItems.push({
               id: k.id,
@@ -2035,9 +2057,12 @@
               ana: ana,
               roti: roti,
               totalAna: totalAna,
+              anaCutPerVori: anaCutPerVori,
+              rateDiscountPct: rateDiscountPct,
               deductedAna: deductedAna,
               netAna: netAna,
               netVori: netVori,
+              netGrams: netGrams,
               totalVori: totalVori,
               totalGrams: totalGrams,
               gramRate: rawGramRate,
@@ -2045,7 +2070,8 @@
               discountedVoriRate: discountedVoriRate,
               grossValue: grossValue,
               sellBackValue: sellBackValue,
-              deductionAmount: deductionAmount
+              deductionAmount: deductionAmount,
+              netPayoutPct: netPayoutPct
             });
           }
 
@@ -2067,6 +2093,7 @@
           var grandAna = 0;
           var grandDeductedAna = 0;
           var grandNetAna = 0;
+          var grandNetVori = 0;
           var grandGross = 0;
           var grandPayout = 0;
           var grandCut = 0;
@@ -2077,13 +2104,15 @@
           var copyLines = [
             'Bangladesh Gold Market & Sell-Back Calculation',
             'Mode: ' +
-              (mode === 'custom'
-                ? 'Custom Ana Deduction (' +
-                  anaDeductedPerVori +
-                  ' Ana/Vori weight cut, then ' +
-                  rateDiscountPct +
-                  '% rate discount on net weight)'
-                : modeCfg.label + ' (' + (modeCfg.multiplier * 100).toFixed(2) + '% Payout)'),
+              (mode === 'local'
+                ? 'Local Market Standard (22K: 1.5, 21K: 2.0, 18K: 2.5 Ana/Vori + 16.8% rate discount)'
+                : mode === 'custom'
+                  ? 'Custom Deduction (' +
+                    customAnaPerVori +
+                    ' Ana/Vori cut first, then ' +
+                    customRateDiscountPct +
+                    '% rate discount)'
+                  : modeCfg.label + ' (' + (modeCfg.multiplier * 100).toFixed(2) + '% Payout)'),
             ''
           ];
 
@@ -2094,6 +2123,7 @@
             grandAna += item.totalAna;
             grandDeductedAna += item.deductedAna;
             grandNetAna += item.netAna;
+            grandNetVori += item.netVori;
             grandGross += item.grossValue;
             grandPayout += item.sellBackValue;
             grandCut += item.deductionAmount;
@@ -2115,15 +2145,30 @@
               ' Vori / ' +
               item.totalGrams.toFixed(3) +
               ' g)';
-            var payoutSubText =
-              mode === 'custom'
-                ? 'Net ' +
-                  item.netVori.toFixed(4) +
-                  'V &times; ' +
-                  formatBDT(item.discountedVoriRate) +
-                  ' &middot; Cut: -' +
-                  formattedCut
-                : 'Cut: -' + formattedCut;
+
+            var anaCutCellHtml = isTwoStepAnaMode
+              ? '<span class="mono-figure">' +
+                item.netVori.toFixed(4) +
+                ' Vori</span>' +
+                '<span class="sub-figure">' +
+                item.netAna.toFixed(2) +
+                ' Ana (-' +
+                item.anaCutPerVori.toFixed(1) +
+                ' Ana/Vori)</span>'
+              : '<span class="mono-figure">' +
+                item.totalVori.toFixed(4) +
+                ' Vori</span>' +
+                '<span class="sub-figure">No weight cut</span>';
+
+            var payoutSubText = isTwoStepAnaMode
+              ? 'Rate -' +
+                item.rateDiscountPct.toFixed(1) +
+                '%: ' +
+                formatBDT(item.discountedVoriRate) +
+                ' &middot; ' +
+                item.netPayoutPct.toFixed(2) +
+                '% net'
+              : 'Cut: -' + formattedCut + ' (' + item.netPayoutPct.toFixed(2) + '%)';
 
             rowsHtml +=
               '<tr>' +
@@ -2142,6 +2187,9 @@
               '<span class="sub-figure">' +
               formattedGramRate +
               ' / g &times; 11.664</span>' +
+              '</td>' +
+              '<td class="num-col">' +
+              anaCutCellHtml +
               '</td>' +
               '<td class="num-col">' +
               '<span class="mono-figure">' +
@@ -2179,6 +2227,18 @@
               '</div>' +
               '</div>' +
               '<div class="karat-card-rows">' +
+              (isTwoStepAnaMode
+                ? '<div class="karat-card-row">' +
+                  '<span class="karat-card-label">Step 1: After Ana Cut (-' +
+                  item.anaCutPerVori.toFixed(1) +
+                  ' Ana/V)</span>' +
+                  '<span class="mono-figure">' +
+                  item.netVori.toFixed(4) +
+                  ' Vori (' +
+                  item.netAna.toFixed(2) +
+                  ' Ana)</span>' +
+                  '</div>'
+                : '') +
               '<div class="karat-card-row">' +
               '<span class="karat-card-label">100% Market Value</span>' +
               '<span class="mono-figure">' +
@@ -2198,8 +2258,17 @@
 
             copyLines.push(
               item.label +
-                ' | Weight: ' +
+                ' | Gross: ' +
                 weightText +
+                (isTwoStepAnaMode
+                  ? ' | Net After Ana Cut: ' +
+                    item.netVori.toFixed(4) +
+                    ' Vori (' +
+                    item.netAna.toFixed(2) +
+                    ' Ana, -' +
+                    item.anaCutPerVori +
+                    ' Ana/V)'
+                  : '') +
                 ' | Rate/Gram: ' +
                 formattedGramRate +
                 ' | Rate/Vori: ' +
@@ -2207,7 +2276,10 @@
                 ' | 100% Market: ' +
                 formattedGross +
                 ' | Sell-Back: ' +
-                formattedPayout
+                formattedPayout +
+                ' (' +
+                item.netPayoutPct.toFixed(2) +
+                '%)'
             );
           }
 
@@ -2225,6 +2297,14 @@
               ' g</span>' +
               '</td>' +
               '<td class="num-col"><span class="karat-purity">&mdash;</span></td>' +
+              '<td class="num-col">' +
+              '<span class="mono-figure">' +
+              grandNetVori.toFixed(4) +
+              ' Vori</span>' +
+              '<span class="sub-figure">' +
+              grandNetAna.toFixed(2) +
+              ' Ana</span>' +
+              '</td>' +
               '<td class="num-col"><span class="mono-figure"><strong>' +
               formatBDT(grandGross) +
               '</strong></span></td>' +
@@ -2252,6 +2332,16 @@
               '</div>' +
               '</div>' +
               '<div class="karat-card-rows">' +
+              (isTwoStepAnaMode
+                ? '<div class="karat-card-row">' +
+                  '<span class="karat-card-label">Net After Ana Cut</span>' +
+                  '<span class="mono-figure">' +
+                  grandNetVori.toFixed(4) +
+                  ' Vori (' +
+                  grandNetAna.toFixed(2) +
+                  ' Ana)</span>' +
+                  '</div>'
+                : '') +
               '<div class="karat-card-row">' +
               '<span class="karat-card-label">Total 100% Market Value</span>' +
               '<span class="mono-figure"><strong>' +
@@ -2282,30 +2372,31 @@
           }
 
           elSummaryVori.textContent = grandVori.toFixed(4) + ' Vori';
+          elSummaryGrams.textContent =
+            grandGrams.toFixed(3) + ' g \u00B7 ' + grandAna.toFixed(2) + ' Ana';
+          elSummaryNetVori.textContent = grandNetVori.toFixed(4) + ' Vori';
+          elSummaryNetAna.textContent = isTwoStepAnaMode
+            ? grandNetAna.toFixed(2) + ' Ana (-' + grandDeductedAna.toFixed(2) + ' Ana cut)'
+            : grandNetAna.toFixed(2) + ' Ana (No weight cut)';
+          elSummaryGrossTotal.textContent = formatBDT(grandGross);
           elSummaryKaratList.textContent = karatLabels.join(' + ') + ' Gold';
-          elSummaryGrams.textContent = grandGrams.toFixed(3) + ' g';
-          elSummaryAna.textContent = grandAna.toFixed(2) + ' Ana';
-          elSummaryNetAna.textContent =
-            mode === 'custom'
-              ? 'Net: ' + grandNetAna.toFixed(2) + ' Ana (-' + grandDeductedAna.toFixed(2) + ' Ana)'
-              : '16 Ana per Vori';
           elSummaryTotalPayout.textContent = formatBDT(grandPayout);
           elSummaryModeShort.textContent =
             mode === 'custom'
-              ? 'Custom (-' + anaDeductedPerVori + ' Ana/Vori, -' + rateDiscountPct + '%)'
+              ? 'Custom (-' + customAnaPerVori + ' Ana/V, -' + customRateDiscountPct + '%)'
               : modeCfg.shortLabel;
 
-          elLedgerSubtitle.textContent =
-            'Rate per Vori auto-calculated from your entered BAJUS per-gram price' +
-            (calculatedItems.length > 1 ? 's' : '');
+          elLedgerSubtitle.textContent = isTwoStepAnaMode
+            ? 'Step 1: Ana cut applied first \u00B7 Step 2: Rate discount applied to remaining net Vori'
+            : 'Rate per Vori auto-calculated from your entered BAJUS per-gram price';
           elLedgerFormulaNote.textContent =
             mode === 'custom'
               ? 'Step 1: Deducts ' +
-                anaDeductedPerVori.toFixed(2) +
+                customAnaPerVori.toFixed(2) +
                 ' Ana per Vori (' +
                 grandDeductedAna.toFixed(2) +
                 ' Ana total). Step 2: Applies ' +
-                rateDiscountPct.toFixed(2) +
+                customRateDiscountPct.toFixed(2) +
                 '% rate discount on remaining Net Vori.'
               : modeCfg.note;
 
