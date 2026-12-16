@@ -89,7 +89,7 @@
 
       .container {
         width: 100%;
-        max-width: 1180px;
+        max-width: 1360px;
         margin: 0 auto;
         padding-left: 24px;
         padding-right: 24px;
@@ -105,7 +105,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 32px;
+        gap: 20px;
         min-height: 68px;
       }
 
@@ -116,13 +116,15 @@
         letter-spacing: -0.02em;
         color: var(--text-primary);
         white-space: nowrap;
-        flex-shrink: 0;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
       .topnav {
         display: flex;
         align-items: center;
-        gap: 28px;
+        gap: 24px;
       }
 
       .topnav a {
@@ -208,12 +210,13 @@
       .workspace {
         padding: 32px 0 48px;
         display: grid;
-        grid-template-columns: minmax(340px, 450px) minmax(0, 1fr);
+        grid-template-columns: minmax(330px, 410px) minmax(0, 1fr);
         gap: 28px;
         align-items: start;
       }
 
       .panel {
+        min-width: 0;
         background-color: var(--bg-surface);
         border: 1px solid var(--border-hairline);
         border-radius: var(--radius-lg);
@@ -222,9 +225,10 @@
 
       .panel-header {
         display: flex;
+        flex-wrap: wrap;
         align-items: baseline;
         justify-content: space-between;
-        gap: 12px;
+        gap: 8px 12px;
         padding-bottom: 16px;
         margin-bottom: 20px;
         border-bottom: 1px solid var(--border-hairline);
@@ -250,9 +254,10 @@
 
       .field-label-row {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
+        gap: 6px 12px;
         margin-bottom: 8px;
       }
 
@@ -328,6 +333,7 @@
       }
 
       .karat-block {
+        min-width: 0;
         padding: 16px;
         border: 1px solid var(--border-hairline);
         border-radius: var(--radius-md);
@@ -336,9 +342,10 @@
 
       .karat-block-head {
         display: flex;
+        flex-wrap: wrap;
         align-items: baseline;
         justify-content: space-between;
-        gap: 10px;
+        gap: 6px 10px;
         padding-bottom: 10px;
         margin-bottom: 12px;
         border-bottom: 1px solid var(--border-hairline);
@@ -363,6 +370,7 @@
       }
 
       .input-box {
+        min-width: 0;
         display: flex;
         flex-direction: column;
         gap: 5px;
@@ -373,8 +381,10 @@
         font-weight: 600;
         color: var(--text-secondary);
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
+        gap: 2px 6px;
       }
 
       .input-sub-range {
@@ -438,9 +448,10 @@
         font-size: 0.78rem;
         color: var(--text-secondary);
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 8px;
+        gap: 4px 8px;
       }
 
       .vori-preview-val {
@@ -625,12 +636,14 @@
 
       /* Right Column: Empty State & Calculated Results */
       .results-stack {
+        min-width: 0;
         display: flex;
         flex-direction: column;
         gap: 20px;
       }
 
       .empty-results-panel {
+        min-width: 0;
         background-color: var(--bg-surface);
         border: 1px solid var(--border-hairline);
         border-radius: var(--radius-lg);
@@ -670,6 +683,7 @@
       }
 
       .summary-bar {
+        min-width: 0;
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 16px;
@@ -700,22 +714,22 @@
       .metric-value {
         font-family: var(--font-mono);
         font-variant-numeric: tabular-nums;
-        font-size: 1.2rem;
+        font-size: clamp(1.02rem, 1.3vw, 1.18rem);
         font-weight: 600;
         color: var(--text-primary);
         line-height: 1.25;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        overflow-wrap: break-word;
       }
 
       .metric-sub {
         font-size: 0.76rem;
         color: var(--text-secondary);
+        overflow-wrap: break-word;
       }
 
       /* Ledger Table */
       .ledger-panel {
+        min-width: 0;
         background-color: var(--bg-surface);
         border: 1px solid var(--border-hairline);
         border-radius: var(--radius-lg);
@@ -762,13 +776,26 @@
       }
 
       .gold-table thead th {
-        padding: 13px 18px;
+        padding: 13px 14px;
         font-size: 0.78rem;
         font-weight: 600;
+        line-height: 1.3;
+        vertical-align: bottom;
         color: var(--text-secondary);
         background-color: var(--bg-subtle);
         border-bottom: 1px solid var(--border-hairline);
-        white-space: nowrap;
+      }
+
+      .gold-table thead th:first-child,
+      .gold-table tbody td:first-child,
+      .gold-table tfoot td:first-child {
+        padding-left: 24px;
+      }
+
+      .gold-table thead th:last-child,
+      .gold-table tbody td:last-child,
+      .gold-table tfoot td:last-child {
+        padding-right: 24px;
       }
 
       .gold-table thead th.num-col,
@@ -792,7 +819,7 @@
 
       .gold-table tbody td,
       .gold-table tfoot td {
-        padding: 18px;
+        padding: 16px 14px;
         vertical-align: middle;
       }
 
@@ -818,7 +845,7 @@
       .mono-figure {
         font-family: var(--font-mono);
         font-variant-numeric: tabular-nums;
-        font-size: 0.96rem;
+        font-size: 0.95rem;
         font-weight: 500;
         color: var(--text-primary);
         white-space: nowrap;
@@ -831,7 +858,7 @@
         font-size: 0.74rem;
         color: var(--text-muted);
         margin-top: 3px;
-        white-space: nowrap;
+        line-height: 1.35;
       }
 
       .gold-table thead th.payout-col {
@@ -870,15 +897,16 @@
         gap: 8px;
       }
 
-      /* Mobile Cards */
+      /* Mobile & Compact Cards */
       .mobile-cards {
         display: none;
-        padding: 16px;
-        gap: 12px;
+        padding: 18px 24px;
+        gap: 14px;
         flex-direction: column;
       }
 
       .karat-card {
+        min-width: 0;
         border: 1px solid var(--border-hairline);
         border-radius: var(--radius-md);
         background-color: var(--bg-canvas);
@@ -887,9 +915,10 @@
 
       .karat-card-top {
         display: flex;
+        flex-wrap: wrap;
         align-items: baseline;
         justify-content: space-between;
-        gap: 12px;
+        gap: 6px 12px;
         padding-bottom: 12px;
         margin-bottom: 12px;
         border-bottom: 1px solid var(--border-hairline);
@@ -903,9 +932,19 @@
 
       .karat-card-row {
         display: flex;
+        flex-wrap: wrap;
         align-items: baseline;
         justify-content: space-between;
-        gap: 12px;
+        gap: 4px 12px;
+      }
+
+      .karat-card-rate {
+        text-align: right;
+      }
+
+      .karat-card-row .mono-figure {
+        white-space: normal;
+        text-align: right;
       }
 
       .karat-card-label {
@@ -949,6 +988,7 @@
       }
 
       .ref-card {
+        min-width: 0;
         background-color: var(--bg-surface);
         border: 1px solid var(--border-hairline);
         border-radius: var(--radius-lg);
@@ -975,9 +1015,10 @@
 
       .ref-list li {
         display: flex;
+        flex-wrap: wrap;
         align-items: baseline;
         justify-content: space-between;
-        gap: 12px;
+        gap: 4px 12px;
         padding-bottom: 8px;
         border-bottom: 1px solid var(--bg-subtle);
       }
@@ -993,7 +1034,7 @@
         font-size: 0.8125rem;
         color: var(--text-primary);
         font-weight: 500;
-        white-space: nowrap;
+        text-align: right;
       }
 
       /* Footer */
@@ -1025,13 +1066,10 @@
         color: var(--accent-gold-hover);
       }
 
-      @media (max-width: 980px) {
-        .workspace {
-          grid-template-columns: 1fr;
-        }
-
+      @media (max-width: 1300px) {
         .summary-bar {
           grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 16px 20px;
         }
 
         .summary-metric:nth-child(3) {
@@ -1039,24 +1077,53 @@
           padding-left: 0;
         }
 
+        .summary-metric:nth-child(n + 3) {
+          border-top: 1px solid var(--border-hairline);
+          padding-top: 14px;
+        }
+      }
+
+      @media (min-width: 1081px) and (max-width: 1240px) {
+        .workspace {
+          grid-template-columns: minmax(320px, 380px) minmax(0, 1fr);
+          gap: 22px;
+        }
+
+        .table-wrap {
+          display: none;
+        }
+
+        .mobile-cards {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        }
+      }
+
+      @media (max-width: 1080px) {
+        .workspace {
+          grid-template-columns: 1fr;
+        }
+
         .ref-grid {
           grid-template-columns: 1fr;
         }
       }
 
-      @media (max-width: 720px) {
+      @media (max-width: 860px) {
+        .topnav {
+          display: none;
+        }
+      }
+
+      @media (max-width: 780px) {
         .container {
           padding-left: 16px;
           padding-right: 16px;
         }
 
-        .topnav {
-          display: none;
-        }
-
         .topbar-inner {
           min-height: 60px;
-          gap: 16px;
+          gap: 12px;
         }
 
         .hero {
@@ -1067,27 +1134,59 @@
           padding: 18px;
         }
 
+        .empty-results-panel {
+          padding: 28px 20px;
+        }
+
+        .ledger-header,
+        .ledger-note {
+          padding: 16px 18px;
+        }
+
         .table-wrap {
           display: none;
         }
 
         .mobile-cards {
           display: flex;
+          padding: 16px;
         }
 
         .summary-bar {
-          padding: 16px;
-          gap: 14px;
+          padding: 16px 18px;
+          gap: 14px 16px;
         }
       }
 
-      @media (max-width: 480px) {
+      @media (max-width: 520px) {
+        .brand-wordmark {
+          font-size: 1.08rem;
+        }
+
+        .topbar-cta {
+          padding: 8px 12px;
+          font-size: 0.8125rem;
+        }
+
         .karat-selector-grid {
           grid-template-columns: 1fr;
         }
 
+        .sub-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .ledger-actions {
+          width: 100%;
+        }
+
+        .ledger-actions .btn {
+          width: 100%;
+        }
+
         .summary-bar {
           grid-template-columns: 1fr;
+          gap: 12px;
         }
 
         .summary-metric + .summary-metric {
@@ -2217,7 +2316,7 @@
               weightText +
               '</span>' +
               '</div>' +
-              '<div style="text-align:right">' +
+              '<div class="karat-card-rate">' +
               '<span class="mono-figure">' +
               formattedVoriRate +
               ' / Vori</span>' +
