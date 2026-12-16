@@ -273,6 +273,145 @@
         color: var(--text-muted);
       }
 
+      .rate-header-tools {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px 10px;
+        width: 100%;
+      }
+
+      .rate-status {
+        font-size: 0.78rem;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        color: var(--text-muted);
+        line-height: 1.35;
+      }
+
+      .rate-status.is-live {
+        color: var(--success-ink);
+        font-weight: 600;
+      }
+
+      .rate-status.is-cached {
+        color: var(--warning-ink);
+      }
+
+      .rate-status.is-manual {
+        color: var(--text-secondary);
+      }
+
+      .rate-header-actions {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 10px;
+      }
+
+      .rate-site-links {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 6px;
+        width: 100%;
+        padding-top: 2px;
+      }
+
+      .site-link-sep {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+      }
+
+      .rate-refresh-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        min-height: 32px;
+        padding: 4px 10px;
+        background-color: var(--bg-surface);
+        color: var(--text-primary);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        font-size: 0.76rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 150ms var(--ease-settle), border-color 150ms var(--ease-settle);
+      }
+
+      .rate-refresh-btn:hover:not(:disabled) {
+        background-color: var(--bg-subtle);
+        border-color: var(--text-muted);
+      }
+
+      .rate-refresh-btn:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+
+      /* Live Market Rates Panel */
+      .live-rates-table th,
+      .live-rates-table td {
+        padding: 13px 16px;
+      }
+
+      .live-rates-table th:first-child,
+      .live-rates-table td:first-child {
+        padding-left: 24px;
+      }
+
+      .live-rates-table th:last-child,
+      .live-rates-table td:last-child {
+        padding-right: 24px;
+      }
+
+      .live-sources-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .live-sources-list {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+      }
+
+      .live-source-item {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 6px;
+        font-size: 0.78rem;
+        color: var(--text-secondary);
+      }
+
+      .live-source-rate {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .live-source-rate.is-ok {
+        color: var(--success-ink);
+      }
+
+      .live-source-rate.is-muted {
+        font-weight: 400;
+        color: var(--text-muted);
+      }
+
+      .btn-compact {
+        min-height: 36px;
+        padding: 7px 14px;
+        font-size: 0.8125rem;
+      }
+
       /* Karat Selector Buttons */
       .karat-selector-grid {
         display: grid;
@@ -1093,6 +1232,10 @@
           display: none;
         }
 
+        .table-wrap.table-wrap-always {
+          display: block;
+        }
+
         .mobile-cards {
           display: grid;
           grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -1145,6 +1288,30 @@
 
         .table-wrap {
           display: none;
+        }
+
+        .table-wrap.table-wrap-always {
+          display: block;
+        }
+
+        .live-rates-table th,
+        .live-rates-table td {
+          padding: 12px 10px;
+        }
+
+        .live-rates-table th:first-child,
+        .live-rates-table td:first-child {
+          padding-left: 16px;
+        }
+
+        .live-rates-table th:last-child,
+        .live-rates-table td:last-child {
+          padding-right: 16px;
+        }
+
+        .live-rates-table .karat-name,
+        .live-rates-table .mono-figure {
+          font-size: 0.88rem;
         }
 
         .mobile-cards {
@@ -1218,18 +1385,11 @@
         <a href="#calculator" class="brand-wordmark">Bangladesh Gold Calculator</a>
         <nav class="topnav" aria-label="Primary navigation">
           <a href="#calculator">Calculator</a>
-          <a href="#results-area">Valuation</a>
+          <a href="#live-rates-panel">Live Rates</a>
           <a href="#formulas">Formulas</a>
           <a href="#credit">About</a>
         </nav>
-        <a
-          class="topbar-cta"
-          href="https://www.bajus.org/gold-price"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          BAJUS Rates &nearr;
-        </a>
+        <a class="topbar-cta" href="#live-rates-panel">Live Gold Rates</a>
       </div>
     </header>
 
@@ -1313,14 +1473,58 @@
           <div class="field-group">
             <div class="field-label-row">
               <span class="field-label">Weight &amp; BAJUS Per-Gram Rate</span>
-              <a
-                class="field-hint credit-link"
-                href="https://www.bajus.org/gold-price"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Check BAJUS Rate &nearr;
-              </a>
+              <div class="rate-header-tools">
+                <span id="bajus-rate-status" class="rate-status" aria-live="polite" title="">
+                  Fetching live gold rates...
+                </span>
+                <div class="rate-header-actions">
+                  <button
+                    type="button"
+                    id="refresh-rate-btn"
+                    class="rate-refresh-btn"
+                    title="Fetch latest gold rates from multiple websites"
+                  >
+                    &#8635; Refresh Rate
+                  </button>
+                </div>
+                <div class="rate-site-links" aria-label="Reference gold rate websites">
+                  <a
+                    class="field-hint credit-link"
+                    href="https://www.bajus.org/gold-price"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    BAJUS &nearr;
+                  </a>
+                  <span class="site-link-sep" aria-hidden="true">&middot;</span>
+                  <a
+                    class="field-hint credit-link"
+                    href="https://goldratebd.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GoldRateBD &nearr;
+                  </a>
+                  <span class="site-link-sep" aria-hidden="true">&middot;</span>
+                  <a
+                    class="field-hint credit-link"
+                    href="https://www.goldr.org/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GoldR &nearr;
+                  </a>
+                  <span class="site-link-sep" aria-hidden="true">&middot;</span>
+                  <a
+                    class="field-hint credit-link"
+                    href="https://goldpricebd.bd/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GoldPriceBD &nearr;
+                  </a>
+                </div>
+              </div>
             </div>
 
             <div class="karat-blocks">
@@ -1758,6 +1962,74 @@
               <span>All figures rounded to nearest &#2547;1</span>
             </div>
           </div>
+
+          <!-- Dedicated Multi-Website Live Market Rates Block -->
+          <div id="live-rates-panel" class="ledger-panel">
+            <div class="ledger-header">
+              <div>
+                <h2 class="ledger-title">Live Bangladesh Gold Rates</h2>
+                <span class="ledger-subtitle" id="live-rates-subtitle">
+                  Fetching live per-gram &amp; per-Vori rates from multiple websites...
+                </span>
+              </div>
+              <div class="ledger-actions">
+                <button type="button" id="panel-refresh-rate-btn" class="btn btn-secondary btn-compact">
+                  &#8635; Refresh Rates
+                </button>
+              </div>
+            </div>
+
+            <div class="table-wrap table-wrap-always">
+              <table class="gold-table live-rates-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Gold Type</th>
+                    <th scope="col" class="num-col">Per Gram (BDT)</th>
+                    <th scope="col" class="num-col">Per Vori (11.664 g)</th>
+                  </tr>
+                </thead>
+                <tbody id="live-rates-tbody">
+                  <tr>
+                    <td>
+                      <span class="karat-name">22K Gold</span>
+                      <span class="karat-purity">91.6% Hallmarked</span>
+                    </td>
+                    <td class="num-col"><span class="mono-figure">&mdash;</span></td>
+                    <td class="num-col"><span class="mono-figure">&mdash;</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="karat-name">21K Gold</span>
+                      <span class="karat-purity">87.5% Traditional</span>
+                    </td>
+                    <td class="num-col"><span class="mono-figure">&mdash;</span></td>
+                    <td class="num-col"><span class="mono-figure">&mdash;</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="karat-name">18K Gold</span>
+                      <span class="karat-purity">75.0% Jewellery</span>
+                    </td>
+                    <td class="num-col"><span class="mono-figure">&mdash;</span></td>
+                    <td class="num-col"><span class="mono-figure">&mdash;</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="karat-name">Traditional (Sanatan)</span>
+                      <span class="karat-purity">Old / Tejabi Gold</span>
+                    </td>
+                    <td class="num-col"><span class="mono-figure">&mdash;</span></td>
+                    <td class="num-col"><span class="mono-figure">&mdash;</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="ledger-note live-sources-footer">
+              <span>Sources checked automatically (click any website to verify directly):</span>
+              <div id="live-sources-list" class="live-sources-list"></div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1914,15 +2186,28 @@
           rateDiscountPct: 16.8
         };
 
+        var STORAGE_CACHE_KEY = 'bajus_cached_rates';
+        var MIN_VALID_GRAM_RATE = 9000;
+        var MAX_VALID_GRAM_RATE = 35000;
+
         var selectedKarats = {
           '22k': true,
           '21k': false,
           '18k': false
         };
 
+        var userEditedRates = {
+          '22k': false,
+          '21k': false,
+          '18k': false
+        };
+
+        window.latestBajusRates = window.latestBajusRates || null;
+
         var hasCalculated = false;
         var lastCopyPayload = '';
         var copyResetTimer = null;
+        var isFetchingRates = false;
 
         var elForm = document.getElementById('calc-form');
         var elKaratButtons = document.querySelectorAll('[data-karat-toggle]');
@@ -1931,6 +2216,12 @@
         var elCustomDeductionFields = document.getElementById('custom-deduction-fields');
         var elAnaDeducted = document.getElementById('input-ana-deducted');
         var elRateDiscount = document.getElementById('input-rate-discount');
+        var elRateStatus = document.getElementById('bajus-rate-status');
+        var elRefreshRateBtn = document.getElementById('refresh-rate-btn');
+        var elPanelRefreshRateBtn = document.getElementById('panel-refresh-rate-btn');
+        var elLiveRatesSubtitle = document.getElementById('live-rates-subtitle');
+        var elLiveRatesTbody = document.getElementById('live-rates-tbody');
+        var elLiveSourcesList = document.getElementById('live-sources-list');
 
         var elFormError = document.getElementById('form-error');
         var elFormWarning = document.getElementById('form-warning');
@@ -2062,6 +2353,584 @@
           for (var i = 0; i < KARATS.length; i++) {
             updateVoriPreview(KARATS[i].id);
           }
+        }
+
+        var RATE_WEBSITES = [
+          { id: 'goldratebd', name: 'GoldRateBD', url: 'https://goldratebd.com/' },
+          { id: 'goldr', name: 'GoldR', url: 'https://www.goldr.org/' },
+          { id: 'goldpricebd', name: 'GoldPriceBD', url: 'https://goldpricebd.bd/' },
+          { id: 'bajus', name: 'BAJUS', url: 'https://www.bajus.org/gold-price' }
+        ];
+
+        var siteFetchStates = {};
+
+        function setRefreshButtonsDisabled(disabled) {
+          if (elRefreshRateBtn) {
+            elRefreshRateBtn.disabled = disabled;
+          }
+          if (elPanelRefreshRateBtn) {
+            elPanelRefreshRateBtn.disabled = disabled;
+            elPanelRefreshRateBtn.textContent = disabled ? 'Refreshing...' : '\u21BB Refresh Rates';
+          }
+        }
+
+        function setRateStatus(text, stateClass, tooltip) {
+          if (!elRateStatus) return;
+          elRateStatus.textContent = text;
+          elRateStatus.className = 'rate-status' + (stateClass ? ' ' + stateClass : '');
+          elRateStatus.title = tooltip || '';
+        }
+
+        function isValidGramRate(val) {
+          return Number.isFinite(val) && val >= MIN_VALID_GRAM_RATE && val <= MAX_VALID_GRAM_RATE;
+        }
+
+        function isValidTraditionalGramRate(val) {
+          return Number.isFinite(val) && val >= 6000 && val <= 28000;
+        }
+
+        function normalizeBanglaDigits(str) {
+          return str.replace(/[\u09E6-\u09EF]/g, function (ch) {
+            return String(ch.charCodeAt(0) - 0x09e6);
+          });
+        }
+
+        function cleanSourceText(raw) {
+          var text = String(raw || '')
+            .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+            .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+            .replace(/<noscript[\s\S]*?<\/noscript>/gi, ' ')
+            .replace(/<!--[\s\S]*?-->/g, ' ')
+            .replace(/<[^>]+>/g, ' ')
+            .replace(/&nbsp;|&#160;/gi, ' ')
+            .replace(/&#2547;|&amp;/gi, ' ');
+          text = normalizeBanglaDigits(text);
+          text = text.replace(/\s+/g, ' ');
+          text = text.replace(/(\d),(?=\d)/g, '$1');
+          return text;
+        }
+
+        function extractGoldRatesFromText(raw) {
+          var text = cleanSourceText(raw);
+          if (!text) return null;
+
+          var markerRegex =
+            /(?:^|[^a-z0-9])(?:(22|21|18)[\s-]*(?:k\b|kt\b|karat\b|carat\b|\u0995\u09CD\u09AF\u09BE\u09B0\u09C7\u099F)|(traditional(?:\s*method)?|sanatan|\u09B8\u09A8\u09BE\u09A4\u09A8)(?:\s*(?:gold|method))?)/gi;
+          var occurrences = [];
+          var m;
+          while ((m = markerRegex.exec(text)) !== null) {
+            var kType = m[1] ? m[1] + 'K' : 'Traditional';
+            occurrences.push({
+              karat: kType,
+              end: m.index + m[0].length,
+              start: m.index
+            });
+          }
+
+          if (occurrences.length === 0) return null;
+
+          var candidates = { '22K': [], '21K': [], '18K': [], Traditional: [] };
+
+          for (var i = 0; i < occurrences.length; i++) {
+            var occ = occurrences[i];
+            var isTrad = occ.karat === 'Traditional';
+            var windowEnd = Math.min(text.length, occ.end + 280);
+            for (var j = i + 1; j < occurrences.length; j++) {
+              if (occurrences[j].karat !== occ.karat && occurrences[j].start < windowEnd) {
+                windowEnd = occurrences[j].start;
+                break;
+              }
+            }
+
+            var slice = text.slice(occ.end, windowEnd);
+            var numRegex = /(?:^|[^\d.])(\d{4,6}(?:\.\d{1,2})?)(?![\d.])/g;
+            var nm;
+
+            var bestDirectGram = null;
+            var bestDirectGramScore = -Infinity;
+            var voriNums = [];
+
+            while ((nm = numRegex.exec(slice)) !== null) {
+              var val = parseFloat(nm[1]);
+              var ctxStart = Math.max(0, nm.index - 24);
+              var ctxEnd = Math.min(slice.length, nm.index + nm[0].length + 28);
+              var ctx = slice.slice(ctxStart, ctxEnd).toLowerCase();
+
+              var gramValid = isTrad ? isValidTraditionalGramRate(val) : isValidGramRate(val);
+              if (gramValid) {
+                var gScore = 1;
+                if (/(gram|\u0997\u09CD\u09B0\u09BE\u09AE|\/g\b)/i.test(ctx)) gScore += 4;
+                if (/(bdt|tk|\u09F3|taka|\u099F\u09BE\u0995\u09BE)/i.test(ctx)) gScore += 2;
+                if (/(vori|bhori|\u09AD\u09B0\u09BF)/i.test(ctx)) gScore -= 4;
+                if (gScore > bestDirectGramScore) {
+                  bestDirectGramScore = gScore;
+                  bestDirectGram = Math.round(val);
+                }
+              }
+
+              var voriMin = isTrad ? 70000 : 100000;
+              var voriMax = isTrad ? 330000 : 420000;
+              if (val >= voriMin && val <= voriMax) {
+                var vScore = 1;
+                if (/(vori|bhori|\u09AD\u09B0\u09BF)/i.test(ctx)) vScore += 5;
+                if (/(8\s*g|10\s*g|8\s*gram|10\s*gram)/i.test(ctx)) vScore -= 6;
+                voriNums.push({ val: Math.round(val), score: vScore });
+              }
+            }
+
+            var resolvedGram = bestDirectGram;
+            var resolvedVori = null;
+
+            if (resolvedGram !== null) {
+              for (var vIdx = 0; vIdx < voriNums.length; vIdx++) {
+                var ratio = voriNums[vIdx].val / resolvedGram;
+                if (Math.abs(ratio - 11.664) <= 0.45 && voriNums[vIdx].score > -2) {
+                  resolvedVori = voriNums[vIdx].val;
+                  break;
+                }
+              }
+              if (resolvedVori === null) {
+                resolvedVori = Math.round(resolvedGram * 11.664);
+              }
+            } else if (voriNums.length > 0) {
+              voriNums.sort(function (a, b) {
+                return b.score - a.score;
+              });
+              if (voriNums[0].score > 0) {
+                var derivedGram = Math.round(voriNums[0].val / 11.664);
+                var derivedOk = isTrad
+                  ? isValidTraditionalGramRate(derivedGram)
+                  : isValidGramRate(derivedGram);
+                if (derivedOk) {
+                  resolvedGram = derivedGram;
+                  resolvedVori = voriNums[0].val;
+                  bestDirectGramScore = voriNums[0].score;
+                }
+              }
+            }
+
+            if (resolvedGram !== null) {
+              candidates[occ.karat].push({
+                gram: resolvedGram,
+                vori: resolvedVori,
+                score: bestDirectGramScore
+              });
+            }
+          }
+
+          var c22 = candidates['22K'];
+          var c21 = candidates['21K'];
+          var c18 = candidates['18K'];
+
+          if (c22.length === 0 || c21.length === 0 || c18.length === 0) {
+            return null;
+          }
+
+          var bestResult = null;
+          var bestTripleScore = -Infinity;
+
+          for (var a = 0; a < c22.length; a++) {
+            for (var b = 0; b < c21.length; b++) {
+              if (c21[b].gram >= c22[a].gram) continue;
+              for (var c = 0; c < c18.length; c++) {
+                if (c18[c].gram >= c21[b].gram) continue;
+                var totalScore = c22[a].score + c21[b].score + c18[c].score;
+                if (totalScore > bestTripleScore) {
+                  bestTripleScore = totalScore;
+                  bestResult = {
+                    rates: {
+                      '22K': c22[a].gram,
+                      '21K': c21[b].gram,
+                      '18K': c18[c].gram
+                    },
+                    voriRates: {
+                      '22K': c22[a].vori,
+                      '21K': c21[b].vori,
+                      '18K': c18[c].vori
+                    }
+                  };
+                }
+              }
+            }
+          }
+
+          if (!bestResult) return null;
+
+          var cTrad = candidates.Traditional;
+          for (var t = 0; t < cTrad.length; t++) {
+            if (cTrad[t].gram < bestResult.rates['18K']) {
+              bestResult.rates.Traditional = cTrad[t].gram;
+              bestResult.voriRates.Traditional = cTrad[t].vori;
+              break;
+            }
+          }
+
+          return bestResult;
+        }
+
+        function saveCachedBajusRates(payload, sourceName) {
+          try {
+            localStorage.setItem(
+              STORAGE_CACHE_KEY,
+              JSON.stringify({
+                rates: payload.rates,
+                voriRates: payload.voriRates || null,
+                source: sourceName,
+                timestamp: Date.now()
+              })
+            );
+          } catch (err) {
+            // Ignore localStorage quota or private-mode errors
+          }
+        }
+
+        function loadCachedBajusRates() {
+          try {
+            var raw = localStorage.getItem(STORAGE_CACHE_KEY);
+            if (!raw) return null;
+            var parsed = JSON.parse(raw);
+            if (
+              !parsed ||
+              !parsed.rates ||
+              !isValidGramRate(parsed.rates['22K']) ||
+              !isValidGramRate(parsed.rates['21K']) ||
+              !isValidGramRate(parsed.rates['18K'])
+            ) {
+              return null;
+            }
+            return parsed;
+          } catch (err) {
+            return null;
+          }
+        }
+
+        function renderLiveRatesTable(rates, voriRates) {
+          if (!elLiveRatesTbody) return;
+          var rows = [
+            { key: '22K', title: '22K Gold', sub: '91.6% Hallmarked' },
+            { key: '21K', title: '21K Gold', sub: '87.5% Traditional' },
+            { key: '18K', title: '18K Gold', sub: '75.0% Jewellery' },
+            { key: 'Traditional', title: 'Traditional (Sanatan)', sub: 'Old / Tejabi Gold' }
+          ];
+
+          var html = '';
+          for (var i = 0; i < rows.length; i++) {
+            var row = rows[i];
+            var gRate = rates && Number.isFinite(rates[row.key]) ? rates[row.key] : null;
+            var vRate =
+              voriRates && Number.isFinite(voriRates[row.key])
+                ? voriRates[row.key]
+                : gRate !== null
+                  ? Math.round(gRate * 11.664)
+                  : null;
+
+            html +=
+              '<tr>' +
+              '<td>' +
+              '<span class="karat-name">' +
+              row.title +
+              '</span>' +
+              '<span class="karat-purity">' +
+              row.sub +
+              '</span>' +
+              '</td>' +
+              '<td class="num-col">' +
+              '<span class="mono-figure">' +
+              (gRate !== null ? formatBDT(gRate) + ' / g' : '&mdash;') +
+              '</span>' +
+              '</td>' +
+              '<td class="num-col">' +
+              '<span class="mono-figure"><strong>' +
+              (vRate !== null ? formatBDT(vRate) + ' / Vori' : '&mdash;') +
+              '</strong></span>' +
+              '</td>' +
+              '</tr>';
+          }
+          elLiveRatesTbody.innerHTML = html;
+        }
+
+        function renderLiveSourcesStrip() {
+          if (!elLiveSourcesList) return;
+          var html = '';
+          for (var i = 0; i < RATE_WEBSITES.length; i++) {
+            var site = RATE_WEBSITES[i];
+            var st = siteFetchStates[site.id] || { status: 'checking' };
+            var statusHtml = '';
+            if (st.status === 'ok' && st.rates) {
+              statusHtml =
+                '<span class="live-source-rate is-ok">22K: ' +
+                formatBDT(st.rates['22K']) +
+                '/g</span>';
+            } else if (st.status === 'checking') {
+              statusHtml = '<span class="live-source-rate is-muted">Checking...</span>';
+            } else {
+              statusHtml = '<span class="live-source-rate is-muted">Unavailable</span>';
+            }
+
+            html +=
+              '<span class="live-source-item">' +
+              '<a class="credit-link" href="' +
+              site.url +
+              '" target="_blank" rel="noopener noreferrer">' +
+              site.name +
+              ' &nearr;</a>' +
+              statusHtml +
+              '</span>';
+          }
+          elLiveSourcesList.innerHTML = html;
+        }
+
+        function setInputRateWithEvents(karatId, value) {
+          var elGram = getEl('rate-gram-' + karatId);
+          if (!elGram || !isValidGramRate(value)) return;
+          elGram.value = String(value);
+          elGram.dispatchEvent(new Event('input', { bubbles: true }));
+          elGram.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+
+        function applyBajusRatesToActiveInputs(rates, forceOverwrite) {
+          if (!rates) return;
+          window.latestBajusRates = {
+            '22K': rates['22K'],
+            '21K': rates['21K'],
+            '18K': rates['18K']
+          };
+          if (Number.isFinite(rates.Traditional)) {
+            window.latestBajusRates.Traditional = rates.Traditional;
+          }
+
+          for (var i = 0; i < KARATS.length; i++) {
+            var k = KARATS[i];
+            if (!selectedKarats[k.id]) continue;
+            var elGram = getEl('rate-gram-' + k.id);
+            if (!elGram) continue;
+            if (forceOverwrite || !userEditedRates[k.id] || !elGram.value) {
+              userEditedRates[k.id] = false;
+              setInputRateWithEvents(k.id, rates[k.label]);
+            }
+          }
+        }
+
+        function fetchWithTimeout(url, timeoutMs) {
+          var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          var timerId = controller
+            ? setTimeout(function () {
+                controller.abort();
+              }, timeoutMs)
+            : null;
+
+          var options = controller ? { signal: controller.signal } : {};
+          return fetch(url, options).then(
+            function (res) {
+              if (timerId) clearTimeout(timerId);
+              return res;
+            },
+            function (err) {
+              if (timerId) clearTimeout(timerId);
+              throw err;
+            }
+          );
+        }
+
+        function fetchViaGateway(gatewayUrl, mode) {
+          return fetchWithTimeout(gatewayUrl, 6500).then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            if (mode === 'allorigins') {
+              return res.json().then(function (data) {
+                var content = data && data.contents ? String(data.contents) : '';
+                var parsed = extractGoldRatesFromText(content);
+                if (!parsed) throw new Error('Parse failed');
+                return parsed;
+              });
+            }
+            return res.text().then(function (text) {
+              var parsed = extractGoldRatesFromText(text);
+              if (!parsed) throw new Error('Parse failed');
+              return parsed;
+            });
+          });
+        }
+
+        function fetchSingleWebsite(site) {
+          var jinaUrl = 'https://r.jina.ai/' + site.url;
+          var allOriginsUrl =
+            'https://api.allorigins.win/get?url=' + encodeURIComponent(site.url);
+          var codetabsUrl =
+            'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(site.url);
+
+          var racePromise = function (p1, p2) {
+            return new Promise(function (resolve, reject) {
+              var failedCount = 0;
+              var resolved = false;
+              function onFail() {
+                failedCount++;
+                if (failedCount === 2 && !resolved) reject(new Error('Wave failed'));
+              }
+              p1.then(
+                function (val) {
+                  if (!resolved) {
+                    resolved = true;
+                    resolve(val);
+                  }
+                },
+                onFail
+              );
+              p2.then(
+                function (val) {
+                  if (!resolved) {
+                    resolved = true;
+                    resolve(val);
+                  }
+                },
+                onFail
+              );
+            });
+          };
+
+          return racePromise(
+            fetchViaGateway(allOriginsUrl, 'allorigins'),
+            fetchViaGateway(jinaUrl, 'text')
+          ).catch(function () {
+            return fetchViaGateway(codetabsUrl, 'text');
+          });
+        }
+
+        function buildSuccessTooltip(activeSites) {
+          var parts = [];
+          for (var i = 0; i < activeSites.length; i++) {
+            var s = activeSites[i];
+            parts.push(
+              s.site.name +
+                ' (22K: ' +
+                formatBDT(s.payload.rates['22K']) +
+                '/g, 21K: ' +
+                formatBDT(s.payload.rates['21K']) +
+                '/g, 18K: ' +
+                formatBDT(s.payload.rates['18K']) +
+                '/g)'
+            );
+          }
+          return parts.join(' | ');
+        }
+
+        async function fetchLiveBajusRates(forceOverwrite) {
+          if (isFetchingRates) return;
+          isFetchingRates = true;
+          setRefreshButtonsDisabled(true);
+
+          for (var i = 0; i < RATE_WEBSITES.length; i++) {
+            siteFetchStates[RATE_WEBSITES[i].id] = { status: 'checking' };
+          }
+          renderLiveSourcesStrip();
+          setRateStatus('Fetching live rates...', '', 'Checking multiple Bangladesh gold websites');
+          if (elLiveRatesSubtitle) {
+            elLiveRatesSubtitle.textContent =
+              'Checking GoldRateBD, GoldR, GoldPriceBD & BAJUS for live rates...';
+          }
+
+          var firstApplied = false;
+          var primaryPayload = null;
+          var primarySourceName = '';
+          var succeededList = [];
+
+          var sitePromises = RATE_WEBSITES.map(function (site) {
+            return fetchSingleWebsite(site)
+              .then(function (payload) {
+                siteFetchStates[site.id] = { status: 'ok', rates: payload.rates };
+                succeededList.push({ site: site, payload: payload });
+
+                var shouldUpgrade =
+                  !firstApplied ||
+                  (!primaryPayload.rates.Traditional && payload.rates.Traditional);
+
+                if (shouldUpgrade) {
+                  primaryPayload = payload;
+                  primarySourceName = site.name;
+                  applyBajusRatesToActiveInputs(
+                    payload.rates,
+                    !firstApplied ? Boolean(forceOverwrite) : false
+                  );
+                  renderLiveRatesTable(payload.rates, payload.voriRates);
+                  saveCachedBajusRates(payload, primarySourceName);
+                  firstApplied = true;
+                }
+
+                renderLiveSourcesStrip();
+                setRateStatus(
+                  'Live Rate (' +
+                    primarySourceName +
+                    ') \u2022 22K: ' +
+                    formatBDT(primaryPayload.rates['22K']) +
+                    '/g',
+                  'is-live',
+                  buildSuccessTooltip(succeededList)
+                );
+                if (elLiveRatesSubtitle) {
+                  var timeNow = new Date().toLocaleTimeString([], {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                  });
+                  elLiveRatesSubtitle.textContent =
+                    'Live rates from ' +
+                    succeededList
+                      .map(function (item) {
+                        return item.site.name;
+                      })
+                      .join(', ') +
+                    ' \u00B7 Updated ' +
+                    timeNow;
+                }
+              })
+              .catch(function () {
+                siteFetchStates[site.id] = { status: 'failed' };
+                renderLiveSourcesStrip();
+              });
+          });
+
+          await Promise.allSettled(sitePromises);
+
+          if (!firstApplied) {
+            var cached = loadCachedBajusRates();
+            if (cached) {
+              var dateLabel = new Date(cached.timestamp).toLocaleDateString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric'
+              });
+              var fullDateLabel = new Date(cached.timestamp).toLocaleString();
+              applyBajusRatesToActiveInputs(cached.rates, Boolean(forceOverwrite));
+              renderLiveRatesTable(cached.rates, cached.voriRates);
+              setRateStatus(
+                'Saved rate (' + dateLabel + ')',
+                'is-cached',
+                'Using cached rate from ' +
+                  (cached.source || 'previous session') +
+                  ' (' +
+                  fullDateLabel +
+                  ')'
+              );
+              if (elLiveRatesSubtitle) {
+                elLiveRatesSubtitle.textContent =
+                  'Showing saved cached rates (' +
+                  dateLabel +
+                  ') \u00B7 Click a website below to verify live';
+              }
+            } else {
+              renderLiveRatesTable(null, null);
+              setRateStatus(
+                'Enter rate manually',
+                'is-manual',
+                'Could not fetch live gold rates automatically. You can type any per-gram rate manually.'
+              );
+              if (elLiveRatesSubtitle) {
+                elLiveRatesSubtitle.textContent =
+                  'Live sources unreachable right now \u2014 enter rates manually or open any website below';
+              }
+            }
+          }
+
+          isFetchingRates = false;
+          setRefreshButtonsDisabled(false);
         }
 
         function calculateAndRender() {
@@ -2513,6 +3382,7 @@
 
           for (var i = 0; i < KARATS.length; i++) {
             var id = KARATS[i].id;
+            userEditedRates[id] = false;
             getEl('vori-' + id).value = DEFAULTS.vori;
             getEl('ana-' + id).value = DEFAULTS.ana;
             getEl('roti-' + id).value = DEFAULTS.roti;
@@ -2528,7 +3398,11 @@
 
           syncKaratSelectionUI();
           syncModeUI(DEFAULTS.mode);
-          updateAllVoriPreviews();
+          if (window.latestBajusRates) {
+            applyBajusRatesToActiveInputs(window.latestBajusRates, true);
+          } else {
+            updateAllVoriPreviews();
+          }
           clearMessages();
           hideResults();
         }
@@ -2595,20 +3469,50 @@
             clearMessages();
             selectedKarats[kId] = !selectedKarats[kId];
             syncKaratSelectionUI();
+
+            if (selectedKarats[kId] && window.latestBajusRates) {
+              var karatMeta = null;
+              for (var m = 0; m < KARATS.length; m++) {
+                if (KARATS[m].id === kId) {
+                  karatMeta = KARATS[m];
+                  break;
+                }
+              }
+              var elGram = getEl('rate-gram-' + kId);
+              if (
+                karatMeta &&
+                elGram &&
+                (!elGram.value || !userEditedRates[kId]) &&
+                isValidGramRate(window.latestBajusRates[karatMeta.label])
+              ) {
+                setInputRateWithEvents(kId, window.latestBajusRates[karatMeta.label]);
+              }
+            }
+
             if (hasCalculated) {
               hideResults();
             }
           });
         }
 
-        // Live per-Vori preview as user types per-gram price
+        // Live per-Vori preview as user types or auto-fill dispatches events
         for (var kIdx = 0; kIdx < KARATS.length; kIdx++) {
           (function (karatId) {
-            getEl('rate-gram-' + karatId).addEventListener('input', function () {
+            var elRateInput = getEl('rate-gram-' + karatId);
+            elRateInput.addEventListener('input', function (e) {
+              if (e && e.isTrusted) {
+                userEditedRates[karatId] = true;
+              }
               updateVoriPreview(karatId);
               if (hasCalculated) {
                 hideResults();
               }
+            });
+            elRateInput.addEventListener('change', function (e) {
+              if (e && e.isTrusted) {
+                userEditedRates[karatId] = true;
+              }
+              updateVoriPreview(karatId);
             });
             getEl('vori-' + karatId).addEventListener('input', function () {
               if (hasCalculated) hideResults();
@@ -2645,13 +3549,35 @@
           calculateAndRender();
         });
 
+        if (elRefreshRateBtn) {
+          elRefreshRateBtn.addEventListener('click', function () {
+            fetchLiveBajusRates(true);
+          });
+        }
+
+        if (elPanelRefreshRateBtn) {
+          elPanelRefreshRateBtn.addEventListener('click', function () {
+            fetchLiveBajusRates(true);
+          });
+        }
+
         elResetBtn.addEventListener('click', resetCalculator);
         elCopyBtn.addEventListener('click', copyResults);
 
         // Initial UI sync (results stay hidden until Calculate is clicked)
-        syncKaratSelectionUI();
-        syncModeUI(getSelectedMode());
-        updateAllVoriPreviews();
+        function initCalculator() {
+          syncKaratSelectionUI();
+          syncModeUI(getSelectedMode());
+          updateAllVoriPreviews();
+          renderLiveSourcesStrip();
+          fetchLiveBajusRates(false);
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initCalculator);
+        } else {
+          initCalculator();
+        }
       })();
     </script>
   </body>
